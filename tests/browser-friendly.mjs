@@ -21,14 +21,11 @@ try {
   const door=page.locator('#doors').getByRole('button',{name:'Números'});
   await door.tap();
   const next=page.locator('#lesson-next');
-  await next.tap();
-  await page.locator('#lesson-picks').getByRole('button',{name:'1',exact:true}).tap();
-  await next.tap();
   const guide=page.locator('#lesson-svg');
   assert.equal(await guide.locator('.trace-first-dot').getAttribute('r'),'4.6');
   assert.match(await guide.locator('.trace-first-arrow').getAttribute('transform'),/rotate\(/);
   const example=page.getByRole('button',{name:'Ver cómo se hace',exact:true});
-  await example.tap();
+  assert.equal(await example.isDisabled(),true);
   if(reduce){
     assert.equal(await guide.locator('.trace-pencil').count(),0);
     assert.equal(await guide.locator('.trace-example > path').getAttribute('stroke-dashoffset'),null);
@@ -40,6 +37,14 @@ try {
     await page.waitForFunction(value=>{const pen=document.querySelector('.trace-pencil');return pen&&pen.getAttribute('transform')!==value;},at);
     await pencil.waitFor({state:'detached'});
   }
+  await next.waitFor({state:'visible'});
+  await example.tap();
+  assert.equal(await next.isVisible(),false);
+  await next.waitFor({state:'visible'});
+  await example.tap();
+  await page.getByRole('button',{name:'Volver a Inicio'}).tap();
+  await door.tap();
+  assert.equal(await next.isVisible(),false);
   await next.waitFor({state:'visible'});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   assert.deepEqual(out,[]);

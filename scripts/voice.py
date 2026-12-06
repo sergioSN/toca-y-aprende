@@ -16,7 +16,7 @@ PHRASES = {
     "triangle": "Toca el triángulo.", "vowel-A": "Toca la a. A de avión.",
     "vowel-E": "Toca la e. E de elefante.", "vowel-I": "Toca la i. I de isla.",
     "vowel-O": "Toca la o. O de oso.", "vowel-U": "Toca la u. U de uvas.",
-    "trace-guide": "Repasa con el dedo. Pulsa el ojo para ver cómo se hace.",
+    "trace-guide": "Tu turno. Dibuja con el dedo.",
     "retry": "Prueba otra vez.", "good": "¡Muy bien!", "done": "¡Lo hiciste!",
 }
 for i, word in enumerate(

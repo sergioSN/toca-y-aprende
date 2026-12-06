@@ -1,3 +1,4 @@
+// @linked docs/specs/2026-12-06-toca-v7-trace-first-design.md · TR-1–TR-4.
 // @linked docs/specs/2026-12-06-first-steps-design.md · F1–F4.
 export const DECK=Object.freeze({
  numbers:Object.freeze(Array.from({length:9},(_,i)=>i+1)),
@@ -7,21 +8,19 @@ export const DECK=Object.freeze({
 export function createLesson(mode,index=0) {
  const deck=DECK[mode];
  if(!Number.isInteger(index)||index<0||index>=deck.length)index=0;
- return {mode,index,target:deck[index],phase:'look',hint:true,matched:false,practiced:false};
+ return {mode,index,target:deck[index],phase:'trace',hint:false,matched:false,demonstrated:false};
 }
 export function choices(state,rng=Math.random){
  const other=state.index>0?DECK[state.mode][state.index-1]:'star';
  return rng()<.5?[state.target,other]:[other,state.target];
 }
 export function choose(s,pick){
- if(!['match','recall'].includes(s.phase)||s.matched) return null;
+ if(s.phase!=='recall'||s.matched) return null;
  if(pick===s.target){s.matched=true;return 'correct';}
  s.hint=true;return 'retry';
 }
 export function advance(s){
- if(s.phase==='look'){s.phase='match';return s.phase;}
- if(s.phase==='match'&&s.matched){s.phase='trace';return s.phase;}
- if(s.phase==='trace'&&s.practiced){s.phase='recall';s.hint=false;s.matched=false;return s.phase;}
+ if(s.phase==='trace'&&s.demonstrated){s.phase='recall';return s.phase;}
  if(s.phase==='recall'&&s.matched){s.phase='complete';return s.phase;}
  return null;
 }

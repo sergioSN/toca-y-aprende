@@ -12,16 +12,12 @@ test('los tres caminos se enseñan de uno en uno desde cero',()=>{
   }
  }
 });
-test('mirar, buscar con modelo, trazar y reconocer sin modelo',()=>{
+test('ver la muestra primero, después trazar y por fin reconocer',()=>{
  const s=createLesson('numbers');
+ assert.equal(s.phase,'trace');
  assert.equal(choose(s,1),null);
- assert.equal(advance(s),'match');
  assert.equal(advance(s),null);
- assert.equal(choose(s,'star'),'retry');
- assert.equal(choose(s,1),'correct');
- assert.equal(advance(s),'trace');
- assert.equal(advance(s),null);
- s.practiced=true;
+ s.demonstrated=true;
  assert.equal(advance(s),'recall');
  assert.equal(s.hint,false);
  assert.equal(choose(s,'star'),'retry');

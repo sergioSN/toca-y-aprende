@@ -14,8 +14,8 @@ const speech=createClipVoice({onState:status=>{
   message.textContent=status==='retry'?'No se ha podido reproducir. Toca el altavoz otra vez.':'';
   message.hidden=status!=='retry';
 }});
-function speak(key){
-  speech.say(key,{soft:['retry','good','done'].includes(key)});
+function speak(key,{soft=['retry','good','done'].includes(key)}={}){
+  speech.say(key,{soft});
 }
 function promptKey(){
   const {mode,card:{target}}=state;

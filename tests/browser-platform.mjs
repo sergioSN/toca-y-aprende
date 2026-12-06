@@ -1,4 +1,4 @@
-// Expects a local server with v5 under /toca-y-aprende and valid /switch-candidate.
+// Expects a local server with v6 under /toca-y-aprende and valid /switch-candidate.
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const url=process.argv[2]||'http://127.0.0.1:8750/toca-y-aprende/';
@@ -12,6 +12,7 @@ try {
  },true));
  await page.goto(url);
  await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ await page.evaluate(()=>localStorage.setItem('toca-y-aprende:first-steps:vowels','2'));
  await page.getByRole('button',{name:'Formas'}).tap();
  await page.locator('#lesson-next').tap();
  await page.getByRole('heading',{name:/Toca el/i}).waitFor();
@@ -25,12 +26,12 @@ try {
  const upgrade=page.getByRole('button',{name:'Actualizar app'});
  await upgrade.waitFor();
  await upgrade.tap();
- await page.waitForFunction(()=>!!document.querySelector('link[as=font]'));
+ await page.waitForFunction(()=>document.querySelector('.adult small')?.textContent==='Versión 7');
  await page.evaluate(()=>document.fonts.ready);
  await page.getByRole('button',{name:'Instalar app'}).waitFor();
  await page.waitForFunction(async()=>{
    const keys=(await caches.keys()).filter(k=>k.startsWith('toca-y-aprende:'));
-   return keys.length===1 && keys[0].endsWith(':v6');
+   return keys.length===1 && keys[0].endsWith(':v7');
  });
  const install=page.getByRole('button',{name:'Instalar app'});
  await install.tap();
@@ -51,6 +52,6 @@ try {
  await ctx.setOffline(true);
  await page.reload();
  await page.getByRole('button',{name:'Vocales'}).tap();
- await page.getByRole('heading',{name:/Esta es la A/i}).waitFor();
- console.log('v5→v6: actualización voluntaria, ronda preservada hasta volver a Inicio, v6 abre offline. Instalación nativa simulada + ayuda OK.');
+ await page.getByRole('heading',{name:/Esta es la I/i}).waitFor();
+ console.log('v6→v7: actualización voluntaria, ronda preservada hasta volver a Inicio, v7 abre offline. Instalación nativa simulada + ayuda OK.');
 } finally {await browser.close();}

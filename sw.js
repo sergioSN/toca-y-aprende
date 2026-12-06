@@ -1,7 +1,7 @@
 // @linked docs/specs/2026-12-06-mvp-design.md · TA-4
 const root = new URL(self.registration.scope);
 const prefix = 'toca-y-aprende:' + root.pathname + ':';
-const cacheName = prefix + 'v6';
+const cacheName = prefix + 'v7';
 const shell = new URL('index.html',root).href;
 const audio = ['circle','square','triangle','retry','good','done','trace-guide',
   ...['circle','square','triangle',...'AEIOU'].map(v=>'intro-'+v),
