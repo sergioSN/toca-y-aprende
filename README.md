@@ -46,9 +46,9 @@ Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
-Con el historial de v6 disponible, arranca `python3 tests/upgrade_server.py`
+Con el historial de v9 disponible, arranca `python3 tests/upgrade_server.py`
 y ejecuta `node tests/browser-platform.mjs` para comprobar el aviso y el cambio
-de v6 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
+de v9 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
 en producción.
 Pages publica desde `main`, raíz, sin compilación. No hay variables privadas.
 
@@ -87,3 +87,9 @@ Las letras que se trazan no dependen de la fuente: son dibujos propios.
 [V7: primero mirar y trazar](docs/specs/2026-12-06-toca-v7-trace-first-design.md) · [Pruebas](.work/sdd/2026-12-06-toca-v7/task-1-report.md).
 
 La v9 usa a Tito como [icono de instalación](docs/specs/2026-12-06-toca-v9-icon-design.md).
+
+La [v10](docs/specs/2026-12-06-toca-languages-design.md) deja elegir
+castellano, valencià o English en Inicio, con voz en cada idioma y sin red.
+El progreso no se pierde al cambiar. Toca a Tito para oír su presentación.
+Cuando se completa un juego, la pantalla final ofrece volver a Inicio
+o repetir ese juego explícitamente.

@@ -110,7 +110,7 @@ try {
       }));
       return {manifest,icons,scope:(await navigator.serviceWorker.ready).scope,count:(await cache.keys()).length,range:range.status,size:(await range.arrayBuffer()).byteLength};
     });
-    assert.equal(assets.count,63);
+    assert.equal(assets.count,166);
     assert.deepEqual(assets.icons,[['./icons/tito-192.png',192,192],['./icons/tito-512.png',512,512],['./icons/tito-apple.png',180,180]]);
     assert.equal(assets.manifest.start_url,'./');
     assert.equal(assets.scope,url);

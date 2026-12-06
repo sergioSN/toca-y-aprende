@@ -1,10 +1,10 @@
+import {t} from './i18n.mjs';
 // @linked docs/specs/2026-12-06-toca-v7-trace-first-design.md · TR-1–TR-4.
 // @linked docs/specs/2026-12-06-first-steps-design.md · F1–F4.
 import {DECK,createLesson,advance,choose,choices,progressKey,resetProgress} from './lesson.mjs';
 import {bindTrace,numeralGlyph} from './trace.mjs';
 import {shape,vowelGlyph,homeIcon,speaker,tito} from './art.mjs';
 const $=id=>document.getElementById(id);
-const shapeNames={circle:'círculo',square:'cuadrado',triangle:'triángulo'};
 const icon=(markup)=>'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="#302643" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+markup+'</svg>';
 const star=icon('<path d="M32 7 39 24l19 2-14 13 4 18-16-9-16 9 4-18L6 26l19-2Z" fill="#ffdb75"/>');
 const shown=(el,on)=>{el.hidden=!on;};
@@ -19,7 +19,8 @@ export function bindLesson({show,say,cancel}){
  let state=null,launcher=null,showing=false;
  const heading=$('lesson-heading'), model=$('lesson-model'), feedback=$('lesson-feedback');
  const actions=$('lesson-picks'), go=$('lesson-next'), tracing=$('lesson-trace');
- const replay=$('lesson-example'),clear=$('lesson-clear');
+ const replay=$('lesson-example'),clear=$('lesson-clear'),replayTrack=$('lesson-replay-track');
+ const finished=()=>state.phase==='complete'&&state.index===DECK[state.mode].length-1;
  const trace=bindTrace({
    svg:$('lesson-svg'),clearButton:clear,
    onReady:()=>{
@@ -27,25 +28,26 @@ export function bindLesson({show,say,cancel}){
      showing=false;
      const first=!state.demonstrated;
      state.demonstrated=true;
-     $('lesson-step').textContent='Tu turno';
-     heading.textContent='Repasa '+(state.mode==='vowels'?'la ':'el ')+name(state.target);
+     $('lesson-step').textContent=t('turn');
+     heading.textContent=t(state.mode==='vowels'?'traceVowel':'trace',name(state.target));
      replay.disabled=false;clear.disabled=false;
      shown(go,true);
      if(first)say('trace-guide',{soft:true});
    },
  });
  $('lesson-home').innerHTML=homeIcon;
- $('lesson-repeat').innerHTML=speaker;
+ $('lesson-repeat').classList.add('tito-repeat');
+ $('lesson-repeat').innerHTML=tito()+'<span aria-hidden="true">'+speaker+'</span>';
  $('lesson-example').innerHTML=icon('<path d="M5 32q27-41 54 0Q32 73 5 32Z" fill="#e2cdf1"/><circle cx="32" cy="32" r="8" fill="#8664b1"/>');
  $('lesson-clear').innerHTML=icon('<path d="m10 41 25-27 19 17-22 24h-8Z" fill="#ffe1aa"/><path d="m24 26 19 18M31 55h24"/>');
 
- const name=v=>v==='star'?'estrella':state.mode==='shapes'?shapeNames[v]:String(v);
+ const name=v=>v==='star'||state.mode==='shapes'?t(v):String(v);
  const artwork=v=>v==='star'?star:state.mode==='numbers'?numeralGlyph(v):
      state.mode==='shapes'?shape(v):vowelGlyph(v);
  function cue(){
    const {phase,target,mode}=state;
    if(phase==='trace')return state.demonstrated?'trace-guide':'intro-'+target;
-   if(phase==='complete')return 'good';
+   if(phase==='complete')return finished()?'finish-track':'good';
    return mode==='numbers'?'find-'+target:mode==='vowels'?'vowel-'+target:target;
  }
  function speak(){if(state)say(cue());}
@@ -56,7 +58,7 @@ export function bindLesson({show,say,cancel}){
  function render(){
    const {phase,target,mode}=state,isPick=phase==='recall';
    const item=name(target);
-   $('lesson-step').textContent={trace:'Mira',recall:'Busca',complete:'¡Bien hecho!'}[phase];
+   $('lesson-step').textContent=phase==='complete'?t('finished'):t(phase==='trace'?'look':'find');
    actions.replaceChildren();
    feedback.textContent='';
    shown(model,phase!=='trace');
@@ -64,9 +66,11 @@ export function bindLesson({show,say,cancel}){
    shown(actions,isPick);
    shown(tracing,phase==='trace');
    shown(go,phase==='complete');
+   shown(replayTrack,finished());
+   shown($('lesson-home'),!finished());
    if(phase!=='trace') trace.close();
    if(isPick){
-     heading.textContent='Toca '+(mode==='vowels'?'la ':'el ')+item;
+     heading.textContent=t(mode==='vowels'?'pickVowel':'pick',item);
      model.innerHTML=artwork(target);
      const options=choices(state);
      for(const value of options){
@@ -78,7 +82,7 @@ export function bindLesson({show,say,cancel}){
          const result=choose(state,value);
          if(result==='retry'){
            b.classList.add('try');
-           feedback.textContent='Mira el ejemplo. Prueba otra vez.';
+           feedback.textContent=t('retryHint');
            model.classList.remove('is-placeholder');
            say('retry');
          }else if(result==='correct'){
@@ -91,21 +95,21 @@ export function bindLesson({show,say,cancel}){
      }
    }else if(phase==='trace'){
      trace.open(mode,state.index);
-     heading.textContent=(mode==='vowels'?'Esta es la ':'Este es el ')+item;
-     prepareButton('Jugar ➜');
+     heading.textContent=t(mode==='vowels'?'showVowel':'show',item);
+     prepareButton(t('play')+' ➜');
    }else{
-     heading.textContent='¡Lo hiciste!';
+     const last=finished();
+     heading.textContent=t(last?{shapes:'finishShapes',numbers:'finishNumbers',vowels:'finishVowels'}[mode]:'done');
      model.innerHTML=tito(true);
-     const last=state.index===DECK[mode].length-1;
-     feedback.textContent=last?'Has llegado al final. Puedes volver a empezar.':'Ya has practicado '+(mode==='vowels'?'la ':'el ')+item+'.';
-     prepareButton(last?'Volver a empezar ↻':'Siguiente ➜');
+     feedback.textContent=last?t('end'):t('practised',item);
+     prepareButton(last?t('finishHome')+' ⌂':t('next')+' ➜');
    }
    heading.focus();speak();
    if(phase==='trace')demonstrate();
  }
  function demonstrate(){
    showing=true;
-   $('lesson-step').textContent='Mira';
+   $('lesson-step').textContent=t('look');
    replay.disabled=true;clear.disabled=true;
    shown(go,false);
    trace.demonstrate();
@@ -130,6 +134,11 @@ export function bindLesson({show,say,cancel}){
  }
  $('lesson-repeat').addEventListener('click',speak);
  $('lesson-home').addEventListener('click',leave);
+ replayTrack.addEventListener('click',()=>{
+   if(!state||!finished())return;
+   save(state.mode,0);
+   state=createLesson(state.mode);render();
+ });
  // Chromium can omit the synthetic click on the first tap after drawing.
  // Accept a stationary touch on this specific button; normal clicks, including
  // keyboard ones, are still handled below. A second event cannot skip recall.
@@ -150,7 +159,8 @@ export function bindLesson({show,say,cancel}){
  go.addEventListener('click',()=>{
    if(!state||(state.phase==='trace'&&showing))return;
    if(state.phase==='complete'){
-     const next=state.index+1<DECK[state.mode].length?state.index+1:0;
+     if(finished()){leave();return;}
+     const next=state.index+1;
      save(state.mode,next); state=createLesson(state.mode,next); render();return;
    }
    if(advance(state)){
@@ -178,9 +188,9 @@ export function bindProgressReset({button,panel,yes,no,status}){
  yes.addEventListener('click',()=>{
    try{
      resetProgress(window.localStorage);
-     status.textContent='Progreso reiniciado: 1, círculo y A.';
+     status.textContent=t('resetDone');
    }catch{
-     status.textContent='No he podido reiniciar el progreso de este navegador.';
+     status.textContent=t('resetError');
    }
    set(false);
  });

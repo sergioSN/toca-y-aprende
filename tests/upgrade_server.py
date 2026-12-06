@@ -1,4 +1,4 @@
-"""Local-only fixture. Serve real v6, then switch to the current working tree."""
+"""Local-only fixture. Serve real v9, then switch to the current working tree."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 repo = Path(__file__).resolve().parents[1]
-base_release = "9d8e6a6ac7cc1dea2f69360fc5167a6495bfea5c"
+base_release = "e8ee8c64647dfe5333bec202b896d377b3a9fbf6"
 
 with tempfile.TemporaryDirectory() as work:
     root = Path(work)

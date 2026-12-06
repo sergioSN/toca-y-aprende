@@ -1,0 +1,104 @@
+{
+  "va": {
+    "shapes": [
+      "cercle",
+      "quadrat",
+      "triangle"
+    ],
+    "numbers": [
+      "u",
+      "dos",
+      "tres",
+      "quatre",
+      "cinc",
+      "sis",
+      "set",
+      "huit",
+      "nou",
+      "deu"
+    ],
+    "apple": [
+      "una poma",
+      "dos pomes",
+      "tres pomes",
+      "quatre pomes",
+      "cinc pomes",
+      "sis pomes",
+      "set pomes",
+      "huit pomes",
+      "nou pomes",
+      "deu pomes"
+    ],
+    "show": "Este és el {name}.",
+    "pick": "Toca el {name}.",
+    "showLetter": "Esta és la lletra {name}.",
+    "pickLetter": "Toca la lletra {name}.",
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "count": "Busca {name}.",
+    "other": {
+      "retry": "Torna-ho a provar.",
+      "good": "Molt bé!",
+      "done": "Ho has fet!",
+      "trace-guide": "Ara tu. Dibuixa amb el dit.",
+      "greet": "Hola! Soc Tito. Tria una porta i aprenem junts.",
+      "finish-track": "Has acabat este joc! Pots tornar a inici."
+    }
+  },
+  "en": {
+    "shapes": [
+      "circle",
+      "square",
+      "triangle"
+    ],
+    "numbers": [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten"
+    ],
+    "apple": [
+      "one apple",
+      "two apples",
+      "three apples",
+      "four apples",
+      "five apples",
+      "six apples",
+      "seven apples",
+      "eight apples",
+      "nine apples",
+      "ten apples"
+    ],
+    "show": "This is the {name}.",
+    "pick": "Tap the {name}.",
+    "showLetter": "This is the letter {name}.",
+    "pickLetter": "Tap the letter {name}.",
+    "vowels": [
+      "A",
+      "E",
+      "I",
+      "O",
+      "U"
+    ],
+    "count": "Find {name}.",
+    "other": {
+      "retry": "Try again.",
+      "good": "Well done!",
+      "done": "You did it!",
+      "trace-guide": "Your turn. Draw with your finger.",
+      "greet": "Hello! I'm Tito. Pick a door and let's learn together.",
+      "finish-track": "You finished this game! You can go back home."
+    }
+  }
+}

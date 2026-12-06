@@ -1,3 +1,4 @@
+import {t} from './i18n.mjs';
 // @linked docs/specs/2026-12-06-toca-v7-trace-first-design.md · TR-1, TR-2.
 // @linked docs/specs/2026-12-06-toca-v6-friendly-design.md · AM-3
 import { vowelStrokes } from './art.mjs';
@@ -53,7 +54,7 @@ export function bindTrace({svg,clearButton,onReady}){
   function draw(){
     ready=false;resetPointer();stopDemo();
     const entry=TRACE_DECKS[mode][index];
-    svg.setAttribute('aria-label','Guía para repasar '+entry.label);
+    svg.setAttribute('aria-label',t('guide',mode==='shapes'?t(entry.value):entry.label));
     const rails=node('g',{class:'trace-rail'});
     const guides=node('g',{class:'trace-guide'});
     const starts=node('g',{class:'trace-start'});
