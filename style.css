@@ -70,3 +70,7 @@ button:disabled{cursor:default}
 .install-guide{margin:8px auto 0;padding:14px;border:1.5px solid var(--line);border-radius:18px;background:var(--cream);max-width:29rem;font-size:.88rem}
 .install-guide p{margin:8px 0 0}
 .finish-art{width:clamp(116px,38vw,180px);margin:0 auto 10px}
+/* @linked docs/specs/2026-12-06-toca-v3-type-design.md */
+main,main button{text-transform:uppercase}
+.choice .vowel-mark{width:min(72%,80px);height:auto;color:#33234a}
+.model .vowel-mark{flex:none;width:min(64px,18vw);height:auto;color:#391e5b}

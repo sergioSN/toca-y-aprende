@@ -45,3 +45,16 @@ export const scenes={
   numbers:littleScene('<path d="M52 39q6 13-1 24h15q-5-7-3-24" fill="#ba803f"/><path d="M24 28q-2-14 13-17 11-10 23 0 16-5 22 11 10 15-5 21H33q-15-1-9-15Z" fill="#a1d4a0"/><g fill="#ee7959" stroke-width="2.4"><circle cx="41" cy="24" r="5"/><circle cx="64" cy="30" r="5"/><circle cx="24" cy="61" r="6"/></g><path d="M16 62h20l-4 7H20Z" fill="#ffd08a"/>','#b9d1a0'),
   vowels:littleScene('<path d="M15 59q-8-17 0-22 8 5 3 22m67 1q-3-13 6-16 5 9-3 17" fill="#91c879" stroke-width="2"/><path d="M23 18q16-5 27 3 12-8 28-3v40q-15-3-28 4-14-7-27-4Z" fill="#fff6da"/><path d="M50 24v35" fill="none" stroke-width="2"/><path d="m29 46 7-14 8 14m-12-5h10" stroke="#633589" stroke-width="3"/><path d="M64 34c-7-1-10 15-3 16 7 2 13-14 7-16Z" fill="none" stroke="#633589" stroke-width="3"/>','#dbb8e3'),
 };
+
+// @linked docs/specs/2026-12-06-toca-v3-type-design.md · original marker glyphs.
+const vowelStrokes = Object.freeze({
+  A:'M13 68Q22 39 40 14Q55 39 67 68M24 49Q41 47 56 50',
+  E:'M62 15Q42 13 22 17L22 66Q41 69 62 66M23 41Q40 39 54 41',
+  I:'M25 15Q42 13 56 15M40 16Q38 42 41 66M25 66Q42 68 56 66',
+  O:'M40 13C21 13 13 26 13 41S23 68 40 68S67 55 67 40S58 13 40 13Z',
+  U:'M15 16Q15 31 16 45C17 61 24 68 40 68C56 68 64 58 65 45Q66 29 65 16',
+});
+export function vowelGlyph(letter){
+  const stroke=vowelStrokes[letter];
+  return stroke?'<svg class="vowel-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="'+stroke+'" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
+}

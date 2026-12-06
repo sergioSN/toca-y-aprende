@@ -33,6 +33,12 @@ try {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
     };
     await fit('.door');
+    for (const selector of ['#title','.door span','#install','summary']) {
+      assert.equal(await page.locator(selector).first().evaluate(el=>getComputedStyle(el).textTransform),'uppercase','etiquetas visibles en mayúsculas: '+selector);
+    }
+    await page.getByRole('button',{name:'Instalar app'}).tap();
+    assert.equal(await page.locator('#install-guide p').first().evaluate(el=>getComputedStyle(el).textTransform),'uppercase');
+    await page.getByRole('button',{name:'Instalar app'}).tap();
     await page.getByText('Para familias').click();
     await page.getByText('Lista sin conexión.',{exact:true}).waitFor();
     await page.getByText('Para familias').click();
@@ -55,6 +61,12 @@ try {
     await home.waitFor();
     for(const mode of ['Formas','Números','Vocales']){
       await play(mode);
+      assert.equal(await page.locator('#prompt').evaluate(el=>getComputedStyle(el).textTransform),'uppercase');
+      if(mode==='Vocales'){
+        assert.equal(await page.locator('#model .vowel-mark').count(),1);
+        assert.equal(await page.locator('.choice .vowel-mark').count(),2);
+        assert.equal(await page.locator('.choice .vowel-mark').first().getAttribute('aria-hidden'),'true');
+      }
       for(let i=0;i<5;i++){
         const key=await correctLabel();
         if(i===4){

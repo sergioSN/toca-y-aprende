@@ -1,6 +1,6 @@
 // @linked docs/specs/2026-12-06-toca-v2-design.md · V2-1–V2-4
 import {round,answer,next} from './game.mjs';
-import {scenes,tito,shape,example,apple,homeIcon,speaker} from './art.mjs';
+import {scenes,tito,shape,example,apple,homeIcon,speaker,vowelGlyph} from './art.mjs';
 import {bindInstall,createVoice} from './platform.mjs';
 
 const $ = id => document.getElementById(id);
@@ -62,7 +62,7 @@ function render(){
   const {mode,card:{target,options},index}=state;
   $('steps').setAttribute('aria-label','Reto '+(index+1)+' de 5');
   $('steps').innerHTML=Array.from({length:5},(_,i)=>'<span aria-hidden="true" class="'+(i<index?'passed':i===index?'current':'')+'"></span>').join('');
-  $('model').innerHTML=mode==='shapes'?shape(target,true):mode==='numbers'?'<span>'+target+'</span><span class="dots">'+ '<i></i>'.repeat(target)+'</span>':'<span>'+target+'</span><span class="example">'+example[target]+'</span>';
+  $('model').innerHTML=mode==='shapes'?shape(target,true):mode==='numbers'?'<span>'+target+'</span><span class="dots">'+ '<i></i>'.repeat(target)+'</span>':vowelGlyph(target)+'<span class="example">'+example[target]+'</span>';
   $('prompt').textContent=mode==='shapes'?'Toca el '+forms[target]:mode==='numbers'?'Busca '+target+(target===1?' manzana':' manzanas'):'Toca la '+target;
   $('prompt').setAttribute('aria-label',$('prompt').textContent+(mode==='vowels'?'. '+target+' de '+words[target]:''));
   $('feedback').textContent='';
@@ -73,7 +73,7 @@ function render(){
     b.type='button';
     b.className='choice';
     b.setAttribute('aria-label',mode==='shapes'?forms[value]:mode==='numbers'?value+(value===1?' manzana':' manzanas'):value);
-    b.innerHTML=mode==='shapes'?shape(value):mode==='vowels'?value:'<span class="apples">'+apple.repeat(value)+'</span>';
+    b.innerHTML=mode==='shapes'?shape(value):mode==='vowels'?vowelGlyph(value):'<span class="apples">'+apple.repeat(value)+'</span>';
     b.addEventListener('click',()=>{
       const result=answer(state,value);
       if(result==='retry'){
@@ -98,6 +98,7 @@ for(const mode of Object.keys(labels)){
   b.type='button';
   b.className='door';
   b.dataset.mode=mode;
+  b.setAttribute('aria-label',labels[mode]);
   b.innerHTML=scenes[mode]+'<span>'+labels[mode]+'</span>';
   b.addEventListener('click',()=>start(mode,b));
   $('doors').append(b);
