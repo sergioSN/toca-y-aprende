@@ -24,6 +24,9 @@ export const TRACE_DECKS=Object.freeze({
   numbers:numberPaths.map((strokes,index)=>({value:index+1,label:String(index+1),strokes})),
   vowels:Object.entries(vowelStrokes).map(([value,path])=>({value,label:value,strokes:asStrokes(path),inset:true})),
 });
+// @linked docs/specs/2026-12-06-toca-v14-trace-pace-design.md · TP-1–TP-3.
+const startPause=300, liftPause=450, finishPause=450;
+const durationFor=length=>Math.min(3000,Math.max(1600,length*17));
 const svgNS='http://www.w3.org/2000/svg';
 function node(tag,attributes={}){
   const element=document.createElementNS(svgNS,tag);
@@ -41,7 +44,7 @@ export function numeralGlyph(n) {
   return '<svg class="lesson-glyph" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">'+numberPaths[n-1].map(d=>'<path d="'+d+'"/>').join('')+'</g></svg>';
 }
 export function bindTrace({svg,clearButton,onReady}){
-  let mode=null,index=0,pointer=null,points=[],line=null,sample=[],startAt=null,frame=0;
+  let mode=null,index=0,pointer=null,points=[],line=null,sample=[],frame=0;
   let inkGroup,demoGroup,timer,ready=false;
   const resetPointer=(release=true)=>{
     const old=pointer;
@@ -119,7 +122,14 @@ export function bindTrace({svg,clearButton,onReady}){
     const elements=sample.map(attrs=>node('path',attrs));
     demoGroup.append(...elements);
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setTimeout(finish,850);return;}
-    const lengths=elements.map(el=>el.getTotalLength());
+    let nextStart=startPause;
+    const strokes=elements.map(element=>{
+      const length=element.getTotalLength(), duration=durationFor(length);
+      const stroke={element,length,start:nextStart,duration};
+      nextStart+=duration+liftPause;
+      return stroke;
+    });
+    const demoEnd=nextStart-liftPause+finishPause;
     const pencil=node('g',{class:'trace-pencil','aria-hidden':'true'});
     pencil.append(node('path',{d:'M0 0L2.5 -6 11 -14 15 -10 6 -1Z',fill:'#ffd16a',stroke:'#693b55','stroke-width':.85}),
       node('path',{d:'M0 0l2.5-6 3.5 5Z',fill:'#ffecb4',stroke:'#693b55','stroke-width':.55}),
@@ -127,17 +137,28 @@ export function bindTrace({svg,clearButton,onReady}){
     demoGroup.append(pencil);
     const inset=TRACE_DECKS[mode][index].inset?10:0;
     elements.forEach(el=>{el.setAttribute('pathLength','1');el.setAttribute('stroke-dasharray','1');el.setAttribute('stroke-dashoffset','1');});
-    startAt=null;
+    let startAt=null;
     const step=time=>{
       if(startAt===null) startAt=time;
-      const elapsed=(time-startAt)/1150;
-      elements.forEach((el,i)=>el.setAttribute('stroke-dashoffset',Math.max(0,Math.min(1,1+i-elapsed))));
-      if(elapsed<elements.length){
-        const i=Math.floor(elapsed);
-        const tip=elements[i].getPointAtLength(lengths[i]*(elapsed-i));
+      const elapsed=time-startAt;
+      if(elapsed>=demoEnd){finish();return;}
+      let active=null;
+      for(const stroke of strokes){
+        const position=(elapsed-stroke.start)/stroke.duration;
+        const progress=Math.max(0,Math.min(1,position));
+        stroke.element.setAttribute('stroke-dashoffset',1-progress);
+        if(position>=0&&position<1)active={stroke,progress};
+      }
+      // Show the starting point before moving. Lift during transitions, so the
+      // pencil never appears to draw a line between two separate strokes.
+      if(elapsed<startPause)active={stroke:strokes[0],progress:0};
+      pencil.setAttribute('visibility',active?'visible':'hidden');
+      if(active){
+        const {stroke,progress}=active;
+        const tip=stroke.element.getPointAtLength(stroke.length*progress);
         pencil.setAttribute('transform','translate('+(tip.x+inset)+' '+(tip.y+inset)+')');
-        frame=requestAnimationFrame(step);
-      }else finish();
+      }
+      frame=requestAnimationFrame(step);
     };
     frame=requestAnimationFrame(step);
   }

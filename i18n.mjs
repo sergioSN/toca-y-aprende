@@ -52,7 +52,7 @@ const strings={
  privacy:['Solo se guardan en este navegador el símbolo y el idioma. Sin cuentas, anuncios, seguimiento, micrófono ni cámara. Es un juego corto para compartir, no una evaluación.','En este navegador només es guarda el símbol on t’has quedat i la llengua. Sense comptes, anuncis, seguiment, micròfon ni càmera. És un joc, no una avaluació.','This browser remembers where you stopped and the language you chose. No accounts, ads, tracking, microphone or camera. It’s a game, not a test.'],
  offline:['Lista sin conexión.','Ja pots jugar sense connexió.','Ready to play offline.'],
  offlineFail:['El navegador no ha guardado la app sin conexión.','El navegador no ha guardat l’app per a jugar sense connexió.','This browser did not save the app for offline play.'],
- version:['Versión 13','Versió 13','Version 13'],
+ version:['Versión 14','Versió 14','Version 14'],
  more:['Más juegos','Més jocs','More games'],
  moreHint:['Práctica libre y contar manzanas. No hace falta para empezar las lecciones.','Joc lliure i comptar pomes. No cal per a començar les lliçons.','Free play and apple counting. You don’t need these to start the lessons.'],
  audioFail:['No se ha podido reproducir. Toca el altavoz otra vez.','No s’ha pogut reproduir. Toca l’altaveu una altra vegada.','Could not play audio. Tap the speaker again.'],
