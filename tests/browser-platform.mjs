@@ -1,4 +1,4 @@
-// Expects a local server with v10 under /toca-y-aprende and valid /switch-candidate.
+// Expects a local server with v11 under /toca-y-aprende and valid /switch-candidate.
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const url=process.argv[2]||'http://127.0.0.1:8750/toca-y-aprende/';
@@ -13,7 +13,7 @@ try {
  await page.goto(url);
  await page.waitForFunction(()=>navigator.serviceWorker.controller);
  await page.evaluate(()=>localStorage.setItem('toca-y-aprende:first-steps:vowels','2'));
- await page.locator('#language').selectOption('va');
+ await page.locator('#language').getByRole('button',{name:'Valencià'}).tap();
  await page.getByRole('button',{name:'Formes'}).tap();
  await page.locator('#lesson-next').tap();
  await page.getByRole('heading',{name:/Toca el/i}).waitFor();
@@ -27,14 +27,14 @@ try {
  const upgrade=page.getByRole('button',{name:'Actualitza l’app'});
  await upgrade.waitFor();
  await upgrade.tap();
- await page.waitForFunction(()=>document.querySelector('.adult small')?.textContent==='Versió 11');
+ await page.waitForFunction(()=>document.querySelector('.adult small')?.textContent==='Versió 12');
  assert.equal(await page.locator('#language [aria-pressed=true]').getAttribute('data-language'),'va');
  await page.locator('#language').getByRole('button',{name:'Castellano'}).tap();
  await page.evaluate(()=>document.fonts.ready);
  await page.getByRole('button',{name:'Instalar app'}).waitFor();
  await page.waitForFunction(async()=>{
    const keys=(await caches.keys()).filter(k=>k.startsWith('toca-y-aprende:'));
-   return keys.length===1 && keys[0].endsWith(':v11');
+   return keys.length===1 && keys[0].endsWith(':v12');
  });
  const install=page.getByRole('button',{name:'Instalar app'});
  await install.tap();
@@ -57,5 +57,5 @@ try {
  await page.reload();
  await page.getByRole('button',{name:'Vocals'}).tap();
  await page.getByRole('heading',{name:/Esta és la I/i}).waitFor();
- console.log('v10→v11: actualización voluntaria, ronda preservada hasta volver a Inicio, v11 abre offline. Instalación nativa simulada + ayuda OK.');
+ console.log('v11→v12: actualización voluntaria, ronda preservada hasta volver a Inicio, v12 abre offline. Instalación nativa simulada + ayuda OK.');
 } finally {await browser.close();}

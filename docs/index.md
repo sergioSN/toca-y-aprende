@@ -17,3 +17,5 @@
 - [V10: idiomas, Tito y final de juego](specs/2026-12-06-toca-languages-design.md) · [Plan](plans/2026-12-06-toca-languages-plan.md)
 
 - [V11: idiomas con banderas](specs/2026-12-06-toca-v11-flags-design.md)
+
+- [V12: cabecera con idiomas y compartir](specs/2026-12-06-toca-v12-toolbar-design.md)

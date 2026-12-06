@@ -133,8 +133,7 @@ main,main button{text-transform:uppercase}
 .trace-actions .tool:disabled{opacity:.55}
 
 /* @linked docs/specs/2026-12-06-toca-v8-share-design.md */
-.share-trigger,.reset-trigger{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;gap:6px;min-height:72px;margin-inline:2px;padding-inline:9px;font-size:.81rem}
-.share-trigger{background:#e2eee0;color:#302643}
+.reset-trigger{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;gap:6px;min-height:72px;margin-inline:2px;padding-inline:9px;font-size:.81rem}
 #share-status:empty{display:none}
 #share-link{max-width:min(100%,24rem);width:100%;min-height:44px;font:inherit}
 /* @linked docs/specs/2026-12-06-toca-languages-design.md · selector y Tito */
@@ -156,8 +155,18 @@ main,main button{text-transform:uppercase}
 .tito-repeat>svg{width:53px;height:53px}
 .tito-repeat>span{position:absolute;display:grid;place-items:center;right:4px;bottom:5px;border:1px solid var(--line);border-radius:50%;background:#ffe5ef;width:21px;height:21px}
 .tito-repeat>span svg{width:15px;height:15px}
-/* Keep both family actions visible after the larger language buttons. */
-.home-reset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;max-width:328px}
-.home-reset>button{margin-inline:0;padding-inline:5px}
-.home-reset>button svg{flex:0 0 22px}
-.home-reset>:not(button){grid-column:1/-1}
+/* @linked docs/specs/2026-12-06-toca-v12-toolbar-design.md */
+.home-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:0 2px;align-items:start;width:min(100%,400px);margin:0 auto 6px}
+.home-toolbar .language-choice{position:relative;margin:0;width:100%}
+.home-toolbar legend{position:absolute;width:1px;height:1px;overflow:hidden;padding:0;clip-path:inset(50%);white-space:nowrap}
+.home-toolbar .language-buttons{gap:2px}
+.home-toolbar .language-buttons button svg{width:33px;height:23px}
+.share-icon{width:72px;height:72px;display:grid;place-items:center;justify-self:end;padding:0;background:transparent;border:0;border-radius:15px;color:#472858}
+.share-icon svg{box-sizing:content-box;width:23px;height:23px;padding:9px;border-radius:13px;border:1.5px solid #78568f;background:#fffdf6}
+.share-icon:active svg{background:#e2eee0}
+.home-toolbar>p,.home-toolbar>input{grid-column:1/-1;justify-self:center;margin:4px 0}
+@media(max-width:319px){
+  .home-toolbar{grid-template-columns:1fr}
+  .home-toolbar .language-choice{grid-row:2}
+  .home-toolbar .share-icon{grid-row:1}
+}
