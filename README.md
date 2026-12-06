@@ -46,9 +46,9 @@ Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
-Con el historial de v9 disponible, arranca `python3 tests/upgrade_server.py`
+Con el historial de v10 disponible, arranca `python3 tests/upgrade_server.py`
 y ejecuta `node tests/browser-platform.mjs` para comprobar el aviso y el cambio
-de v9 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
+de v10 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
 en producción.
 Pages publica desde `main`, raíz, sin compilación. No hay variables privadas.
 
@@ -93,3 +93,5 @@ castellano, valencià o English en Inicio, con voz en cada idioma y sin red.
 El progreso no se pierde al cambiar. Toca a Tito para oír su presentación.
 Cuando se completa un juego, la pantalla final ofrece volver a Inicio
 o repetir ese juego explícitamente.
+
+En v11, el selector de idioma son tres botones con bandera y nombre visibles en Inicio.
