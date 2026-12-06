@@ -19,3 +19,5 @@
 - [V11: idiomas con banderas](specs/2026-12-06-toca-v11-flags-design.md)
 
 - [V12: cabecera con idiomas y compartir](specs/2026-12-06-toca-v12-toolbar-design.md)
+
+- [V13: cabecera compacta y simétrica](specs/2026-12-06-toca-v13-compact-toolbar-design.md)
