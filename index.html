@@ -17,18 +17,26 @@
   <main class="wrap">
     <section id="home" aria-labelledby="title">
       <header class="cover">
-        <p class="eyebrow">JUEGOS PARA PEQUES</p>
+        <div id="greeting-art" class="greeting-art" aria-hidden="true"></div>
         <h1 id="title" tabindex="-1">Toca y aprende<span>.</span></h1>
-        <p>Escucha, mira y toca.</p>
+        <p>Juega con Tito. Escucha, mira y toca.</p>
       </header>
       <div id="doors" class="doors"></div>
+      <div class="adult-tools">
+        <button id="install" type="button" class="soft">Instalar app</button>
+        <button id="update" type="button" class="soft update" hidden>Actualizar app</button>
+      </div>
+      <section id="install-guide" class="install-guide" tabindex="-1" hidden aria-label="Cómo instalar la app">
+        <strong>¿No aparece el instalador?</strong>
+        <p><b>Android:</b> abre esta página en Chrome, no en la vista previa de otra app. Toca ⋮ → <b>Instalar</b> o <b>Añadir a pantalla de inicio</b>.</p>
+        <p><b>iPhone o iPad:</b> abre la página en Safari → Compartir → <b>Añadir a pantalla de inicio</b>.</p>
+      </section>
       <details class="adult"><summary>Para familias</summary>
         <p>Elegid un juego y tocad el altavoz para repetir. Cuando la app indique «Lista sin conexión», podéis jugar sin internet. Para instalarla, usad «Añadir a pantalla de inicio» o «Instalar» en el menú del navegador.</p>
         <p>No hay cuentas, anuncios ni seguimiento en la app. Sin micrófono ni cámara. Es un juego corto para compartir, no una evaluación.</p>
         <button id="share" type="button" class="soft" hidden>Compartir app</button>
-        <p id="offline-state" role="status"></p><small>Versión 1</small>
+        <p id="offline-state" role="status"></p><small>Versión 2</small>
       </details>
-      <button id="update" type="button" class="soft" hidden>Actualizar app</button>
     </section>
     <section id="play" aria-labelledby="prompt" hidden>
       <nav class="tools" aria-label="Controles del juego">
@@ -43,7 +51,7 @@
       <div class="actions"><button type="button" id="next" class="next" aria-label="Siguiente reto" hidden>➜</button></div>
     </section>
     <section id="finish" class="finish" aria-labelledby="done-title" hidden>
-      <div class="big-star" aria-hidden="true">★</div>
+      <div id="finish-art" class="finish-art" aria-hidden="true"></div>
       <h2 id="done-title" tabindex="-1">¡Lo hiciste!</h2>
       <p>¿Jugamos otra vez?</p>
       <div class="end-actions">

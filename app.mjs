@@ -1,6 +1,7 @@
-// @linked docs/specs/2026-12-06-mvp-design.md · TA-1–TA-5
+// @linked docs/specs/2026-12-06-toca-v2-design.md · V2-1–V2-4
 import {round,answer,next} from './game.mjs';
-import {doors,shape,example,apple,homeIcon,speaker} from './art.mjs';
+import {scenes,tito,shape,example,apple,homeIcon,speaker} from './art.mjs';
+import {bindInstall,createVoice} from './platform.mjs';
 
 const $ = id => document.getElementById(id);
 const labels={shapes:'Formas',numbers:'Números',vowels:'Vocales'};
@@ -10,7 +11,7 @@ const sound=new Audio();
 let state, launcher, voicePlay=0;
 
 function stopVoice(){voicePlay++;sound.pause();}
-function speak(key){
+function playClip(key){
   stopVoice();
   const attempt=voicePlay;
   sound.src='./audio/'+key+'.mp3';
@@ -19,6 +20,22 @@ function speak(key){
       $('feedback').textContent='Puedes repetir con el altavoz.';
     }
   });
+}
+const speech=createVoice({
+  engine:window.speechSynthesis,
+  make:typeof SpeechSynthesisUtterance==='function'?text=>new SpeechSynthesisUtterance(text):null,
+  play:playClip,pause:stopVoice,
+});
+const numbers=['','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+const responses={retry:'Prueba otra vez.',good:'¡Muy bien!',done:'¡Lo hiciste!'};
+function speak(key){
+  const target=state?.card.target;
+  const phrase=responses[key] || (
+    state.mode==='shapes'?'Toca el '+forms[target]+'.':
+    state.mode==='numbers'?'Busca '+numbers[target]+(target===1?' manzana.':' manzanas.'):
+    'Toca la '+target.toLowerCase()+'. '+target.toLowerCase()+' de '+words[target]+'.'
+  );
+  speech.say(key,phrase);
 }
 function promptKey(){
   const {mode,card:{target}}=state;
@@ -36,7 +53,7 @@ function start(mode,button){
   speak(promptKey());
 }
 function home(){
-  stopVoice();
+  speech.cancel();
   show('home');
   (launcher??$('title')).focus();
   state=null;
@@ -81,10 +98,13 @@ for(const mode of Object.keys(labels)){
   b.type='button';
   b.className='door';
   b.dataset.mode=mode;
-  b.innerHTML=doors[mode]+'<span>'+labels[mode]+'</span>';
+  b.innerHTML=scenes[mode]+'<span>'+labels[mode]+'</span>';
   b.addEventListener('click',()=>start(mode,b));
   $('doors').append(b);
 }
+$('greeting-art').innerHTML=tito();
+$('finish-art').innerHTML=tito(true);
+bindInstall(window,$('install'),$('install-guide'));
 $('back').innerHTML=$('finish-home').innerHTML=homeIcon;
 $('repeat').innerHTML=speaker;
 $('back').addEventListener('click',home);
@@ -97,7 +117,7 @@ $('next').addEventListener('click',()=>{
   else {render();$('prompt').focus();speak(promptKey());}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && state) home();});
-window.addEventListener('pagehide',stopVoice);
+window.addEventListener('pagehide',speech.cancel);
 if(navigator.share){
   $('share').hidden=false;
   $('share').addEventListener('click',()=>{

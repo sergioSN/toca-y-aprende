@@ -1,12 +1,12 @@
 // @linked docs/specs/2026-12-06-mvp-design.md · TA-4
 const root = new URL(self.registration.scope);
 const prefix = 'toca-y-aprende:' + root.pathname + ':';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2';
 const shell = new URL('index.html',root).href;
 const audio = ['circle','square','triangle','retry','good','done',
   ...[...'AEIOU'].map(v=>'vowel-'+v),
   ...Array.from({length:10},(_,i)=>'number-'+(i+1))];
-const assets = new Set(['index.html','style.css','app.mjs','game.mjs','art.mjs',
+const assets = new Set(['index.html','style.css','app.mjs','game.mjs','art.mjs','platform.mjs',
   'manifest.webmanifest','icons/icon.svg','icons/apple-touch.png','icons/192.png','icons/512.png',
   ...audio.map(v=>'audio/'+v+'.mp3')].map(path=>new URL(path,root).href));
 self.addEventListener('install',event=>{
