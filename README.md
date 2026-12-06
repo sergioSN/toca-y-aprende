@@ -42,9 +42,9 @@ Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
-Con el historial de v4 disponible, arranca `python3 tests/upgrade_server.py`
+Con el historial de v5 disponible, arranca `python3 tests/upgrade_server.py`
 y ejecuta `node tests/browser-platform.mjs` para comprobar el aviso y el cambio
-de v4 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
+de v5 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
 en producción.
 Pages publica desde `main`, raíz, sin compilación. No hay variables privadas.
 
@@ -68,3 +68,15 @@ La [v5](docs/specs/2026-12-06-toca-v5-voice-design.md) cambia la locución y
 muestra cifras y letras directamente en Inicio. En **Para familias → Volver
 a empezar**, confirma para reiniciar las tres lecciones solo en ese navegador.
 No hace falta desinstalar ni borrar los datos del sitio.
+
+La [v6](docs/specs/2026-12-06-toca-v6-friendly-design.md) incorpora el jardín
+de Tito, tipografía infantil y el ejemplo de lápiz. El punto amarillo señala
+dónde empezar; la flecha marca la primera dirección, sin evaluar el dibujo.
+Pulsad el ojo para ver una demostración breve. Con movimiento reducido se
+muestra el recorrido completo sin mover el lápiz.
+Consulta los [referentes de trazo](docs/trazo-referentes.md).
+
+Fredoka de [Google Fonts, revisión fijada](https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/fredoka),
+empaquetada en `fonts/fredoka-es.woff2` (Latin; pesos 500–700, ancho 100).
+Se conservan tildes, ñ, ü, ¿ e ¡. Licencia [OFL 1.1](fonts/Fredoka-OFL.txt).
+Las letras que se trazan no dependen de la fuente: son dibujos propios.

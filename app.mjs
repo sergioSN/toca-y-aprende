@@ -1,6 +1,6 @@
 // @linked docs/specs/2026-12-06-toca-v2-design.md · V2-1–V2-4
 import {round,answer,next} from './game.mjs';
-import {scenes,directSigns,tito,shape,example,apple,homeIcon,speaker,vowelGlyph} from './art.mjs';
+import {scenes,directSigns,tito,titoGarden,shape,example,apple,homeIcon,speaker,vowelGlyph} from './art.mjs';
 import {bindInstall,createClipVoice} from './platform.mjs';
 import {bindLesson,bindProgressReset} from './lesson-ui.mjs';
 
@@ -90,7 +90,7 @@ function addDoors(target,fn){
 }
 addDoors($('doors'),lesson.start);
 addDoors($('legacy-doors'),start);
-$('greeting-art').innerHTML=tito();
+$('greeting-art').innerHTML=titoGarden;
 $('finish-art').innerHTML=tito(true);
 bindInstall(window,$('install'),$('install-guide'));
 $('back').innerHTML=$('finish-home').innerHTML=homeIcon;

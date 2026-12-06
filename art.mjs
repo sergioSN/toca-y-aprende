@@ -74,3 +74,10 @@ export const directSigns={
     'M59 40v13c0 7 4 11 11 11s11-4 11-11V40',
   ]),
 };
+// @linked docs/specs/2026-12-06-toca-v6-friendly-design.md · original garden.
+export const titoGarden=frame(
+  '<path d="M17 69q4-11 13-9 5-7 12-5 16-9 32 0 17-3 29 11l1 7H16Z" fill="#b9e398" stroke="none"/>'+
+  '<path d="M11 70q7-11 23-10m54 8q9-10 18-7" fill="none" stroke="#77a862" stroke-width="2"/>'+
+  '<g fill="#ffc357" stroke="#a95b25" stroke-width="1.5"><path d="M15 18v12M9 24h12"/><path d="M103 10v12m-6-6h12"/><circle cx="21" cy="50" r="2"/><circle cx="109" cy="40" r="2"/></g>'+
+  '<g transform="translate(24 9) scale(.77)">'+tito().replace('viewBox=','width="93" height="76" viewBox=')+'</g>',
+  '0 0 120 79');

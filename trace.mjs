@@ -1,4 +1,4 @@
-// @linked docs/specs/2026-12-06-first-steps-design.md · F3
+// @linked docs/specs/2026-12-06-toca-v6-friendly-design.md · AM-3
 import { vowelStrokes } from './art.mjs';
 const numberPaths=[
   ['M36 32L52 20L52 79'],
@@ -54,16 +54,26 @@ export function bindTrace({svg,heading,example,clearButton,onPractice}){
     const entry=TRACE_DECKS[mode][index];
     heading.textContent=entry.label;
     svg.setAttribute('aria-label','Guía para repasar '+entry.label);
+    const rails=node('g',{class:'trace-rail'});
     const guides=node('g',{class:'trace-guide'});
     const starts=node('g',{class:'trace-start'});
     demoGroup=node('g',{class:'trace-example'});
     inkGroup=node('g',{class:'trace-ink'});
-    svg.replaceChildren(guides,starts,demoGroup,inkGroup);
-    sample=entry.strokes.map(d=>{
+    svg.replaceChildren(rails,guides,starts,demoGroup,inkGroup);
+    const inset=entry.inset?10:0;
+    sample=entry.strokes.map((d,i)=>{
       const attrs=entry.inset?{d,transform:'translate(10 10)'}:{d};
-      const g=node('path',attrs);guides.append(g);
+      const g=node('path',attrs);rails.append(node('path',attrs));guides.append(g);
       const p=g.getPointAtLength(0);
-      starts.append(node('circle',{cx:p.x+(entry.inset?10:0),cy:p.y+(entry.inset?10:0),r:2.6}));
+      starts.append(node('circle',{cx:p.x+inset,cy:p.y+inset,r:i===0?4.6:2.2,class:i===0?'trace-first-dot':''}));
+      if(i===0){
+        const length=g.getTotalLength(), distance=Math.min(13,length*.26);
+        const point=g.getPointAtLength(distance);
+        const ahead=g.getPointAtLength(Math.min(length,distance+2));
+        const angle=Math.atan2(ahead.y-point.y,ahead.x-point.x)*180/Math.PI;
+        starts.append(node('path',{class:'trace-first-arrow',d:'M-2 -2.6L1 0-2 2.6',
+          transform:'translate('+(point.x+inset)+' '+(point.y+inset)+') rotate('+angle+')'}));
+      }
       return attrs;
     });
   }
@@ -108,14 +118,25 @@ export function bindTrace({svg,heading,example,clearButton,onPractice}){
     const elements=sample.map(attrs=>node('path',attrs));
     demoGroup.append(...elements);
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){onPractice('example');return;}
+    const lengths=elements.map(el=>el.getTotalLength());
+    const pencil=node('g',{class:'trace-pencil','aria-hidden':'true'});
+    pencil.append(node('path',{d:'M0 0L2.5 -6 11 -14 15 -10 6 -1Z',fill:'#ffd16a',stroke:'#693b55','stroke-width':.85}),
+      node('path',{d:'M0 0l2.5-6 3.5 5Z',fill:'#ffecb4',stroke:'#693b55','stroke-width':.55}),
+      node('path',{d:'M0 0l1.2-2.6 1.4 1.9Z',fill:'#43315e'}));
+    demoGroup.append(pencil);
+    const inset=TRACE_DECKS[mode][index].inset?10:0;
     elements.forEach(el=>{el.setAttribute('pathLength','1');el.setAttribute('stroke-dasharray','1');el.setAttribute('stroke-dashoffset','1');});
     startAt=null;
     const step=time=>{
       if(startAt===null) startAt=time;
-      const elapsed=(time-startAt)/850;
+      const elapsed=(time-startAt)/1150;
       elements.forEach((el,i)=>el.setAttribute('stroke-dashoffset',Math.max(0,Math.min(1,1+i-elapsed))));
-      if(elapsed<elements.length) frame=requestAnimationFrame(step);
-      else {frame=0;onPractice('example');}
+      if(elapsed<elements.length){
+        const i=Math.floor(elapsed);
+        const tip=elements[i].getPointAtLength(lengths[i]*(elapsed-i));
+        pencil.setAttribute('transform','translate('+(tip.x+inset)+' '+(tip.y+inset)+')');
+        frame=requestAnimationFrame(step);
+      }else{pencil.remove();frame=0;onPractice('example');}
     };
     frame=requestAnimationFrame(step);
   });
