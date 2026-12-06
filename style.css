@@ -137,14 +137,6 @@ main,main button{text-transform:uppercase}
 #share-status:empty{display:none}
 #share-link{max-width:min(100%,24rem);width:100%;min-height:44px;font:inherit}
 /* @linked docs/specs/2026-12-06-toca-languages-design.md · selector y Tito */
-/* @linked docs/specs/2026-12-06-toca-v11-flags-design.md */
-.language-choice{border:0;min-width:0;margin:13px auto 0;padding:0;width:min(100%,328px);color:#472858}
-.language-choice legend{margin:auto;padding:0 6px;font-size:.83rem;font-weight:750}
-.language-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.language-buttons button{position:relative;display:grid;place-content:center;justify-items:center;gap:4px;min-height:72px;min-width:72px;padding:4px 2px;background:#fffdf6;border:1.5px solid #78568f;border-radius:14px;font-weight:750;font-size:.68rem}
-.language-buttons button svg{width:38px;height:26px;border:1px solid #554761;border-radius:4px;overflow:hidden}
-.language-buttons button[aria-pressed="true"]{background:#f3e5fb;border-color:#50247d;box-shadow:inset 0 0 0 1px #50247d}
-.language-buttons button[aria-pressed="true"]::after{content:'✓';position:absolute;right:4px;top:3px;font-size:.75rem;color:#50247d}
 .greeting-art{position:relative;display:block;padding:0;border:0;border-radius:20px;background:none}
 .tito-speaker{position:absolute;right:0;bottom:2px;display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--line);border-radius:50%;background:#ffe5ef}
 .tito-speaker svg{width:24px}
@@ -155,18 +147,20 @@ main,main button{text-transform:uppercase}
 .tito-repeat>svg{width:53px;height:53px}
 .tito-repeat>span{position:absolute;display:grid;place-items:center;right:4px;bottom:5px;border:1px solid var(--line);border-radius:50%;background:#ffe5ef;width:21px;height:21px}
 .tito-repeat>span svg{width:15px;height:15px}
-/* @linked docs/specs/2026-12-06-toca-v12-toolbar-design.md */
-.home-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:0 2px;align-items:start;width:min(100%,400px);margin:0 auto 6px}
-.home-toolbar .language-choice{position:relative;margin:0;width:100%}
-.home-toolbar legend{position:absolute;width:1px;height:1px;overflow:hidden;padding:0;clip-path:inset(50%);white-space:nowrap}
-.home-toolbar .language-buttons{gap:2px}
-.home-toolbar .language-buttons button svg{width:33px;height:23px}
-.share-icon{width:72px;height:72px;display:grid;place-items:center;justify-self:end;padding:0;background:transparent;border:0;border-radius:15px;color:#472858}
-.share-icon svg{box-sizing:content-box;width:23px;height:23px;padding:9px;border-radius:13px;border:1.5px solid #78568f;background:#fffdf6}
-.share-icon:active svg{background:#e2eee0}
+/* @linked docs/specs/2026-12-06-toca-v13-compact-toolbar-design.md · TB-1–TB-3 */
+.home-toolbar{--toolbar-target:72px;--toolbar-face:44px;display:grid;grid-template-columns:calc(3 * var(--toolbar-target)) var(--toolbar-target);justify-content:space-between;align-items:start;width:min(100%,328px);margin:0 auto 6px;color:#472858}
+.language-choice{border:0;min-width:0;margin:0;padding:0;position:relative}
+.language-choice legend{position:absolute;width:1px;height:1px;overflow:hidden;padding:0;clip-path:inset(50%);white-space:nowrap}
+.language-buttons{display:grid;grid-template-columns:repeat(3,var(--toolbar-target))}
+.language-buttons button,.share-icon{width:var(--toolbar-target);height:var(--toolbar-target);display:grid;place-items:center;padding:0;background:transparent;border:0;border-radius:15px}
+.toolbar-face{position:relative;width:var(--toolbar-face);height:var(--toolbar-face);display:grid;place-items:center;border:1.5px solid #78568f;border-radius:13px;background:#fffdf6}
+.language-buttons button svg{width:29px;height:20px;border:1px solid #554761;border-radius:4px;overflow:hidden}
+.share-icon svg{width:23px;height:23px}
+.language-buttons button[aria-pressed="true"] .toolbar-face{background:#f3e5fb;border-color:#50247d;box-shadow:inset 0 0 0 1px #50247d}
+.language-buttons button[aria-pressed="true"] .toolbar-face::after{content:'';position:absolute;right:3px;top:3px;width:7px;height:4px;border:solid #50247d;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.home-toolbar button:active .toolbar-face{background:#e2eee0}
+.home-toolbar button:focus-visible{outline-offset:-5px}
 .home-toolbar>p,.home-toolbar>input{grid-column:1/-1;justify-self:center;margin:4px 0}
-@media(max-width:319px){
-  .home-toolbar{grid-template-columns:1fr}
-  .home-toolbar .language-choice{grid-row:2}
-  .home-toolbar .share-icon{grid-row:1}
+@media(max-width:313px){
+  .home-toolbar{grid-template-columns:1fr;justify-items:center}
 }

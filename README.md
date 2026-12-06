@@ -46,9 +46,9 @@ Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
-Con el historial de v11 disponible, arranca `python3 tests/upgrade_server.py`
+Con el historial de v12 disponible, arranca `python3 tests/upgrade_server.py`
 y ejecuta `node tests/browser-platform.mjs` para comprobar el aviso y el cambio
-de v11 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
+de v12 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
 en producción.
 Pages publica desde `main`, raíz, sin compilación. No hay variables privadas.
 
@@ -97,3 +97,5 @@ o repetir ese juego explícitamente.
 En v11, el selector de idioma son tres botones con bandera y nombre visibles en Inicio.
 
 En v12, las banderas están arriba del todo y Compartir es el icono de la esquina superior derecha.
+
+En [v13](docs/specs/2026-12-06-toca-v13-compact-toolbar-design.md), las banderas y Compartir tienen el mismo tamaño visual y son igual de fáciles de tocar. El lector de pantalla sigue anunciando cada idioma por su nombre.
