@@ -92,16 +92,19 @@ function addDoors(target,fn){
     target.append(b);
   }
 }
+const languageButtons=[...$('language').querySelectorAll('[data-language]')];
 function localise(){
   translatePage(document);
-  $('language').value=currentLanguage();
+  for(const button of languageButtons){
+    button.setAttribute('aria-pressed',String(button.dataset.language===currentLanguage()));
+  }
   $('doors').replaceChildren();$('legacy-doors').replaceChildren();
   addDoors($('doors'),lesson.start);addDoors($('legacy-doors'),start);
   $('offline-state').textContent=offline?t(offline):'';
 }
 localise();
-$('language').addEventListener('change',event=>{
-  if(!setLanguage(event.target.value,languageStorage))return;
+for(const button of languageButtons)button.addEventListener('click',()=>{
+  if(button.dataset.language===currentLanguage()||!setLanguage(button.dataset.language,languageStorage))return;
   speech.cancel();
   for(const id of ['greeting-note','share-link'])$(id).hidden=true;
   for(const id of ['share-status','reset-status'])$(id).textContent='';

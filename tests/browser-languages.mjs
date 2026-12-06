@@ -21,15 +21,26 @@ try {
  await page.evaluate(()=>localStorage.setItem('toca-y-aprende:first-steps:numbers','2'));
  await context.setOffline(true);
  await page.reload();
+ const group=page.locator('#language');
+ assert.equal(await group.getByRole('button').count(),3);
+ assert.equal(await group.locator('svg[aria-hidden=true]').count(),3);
+ assert.equal(await group.locator('[aria-pressed=true]').count(),1);
+ for(const button of await group.getByRole('button').all()){
+   const box=await button.boundingBox();
+   assert.ok(box.width>=72&&box.height>=72&&box.x>=0&&box.x+box.width<=320);
+ }
  for(const info of [
    {id:'es',lang:'es',label:'Habla con Tito', numbers:'Números',intro:'Este es el 3',home:'Volver a Inicio',path:'',greeting:'¡Hola, soy Tito! Elige una puerta.'},
    {id:'va',lang:'ca-valencia',label:'Parla amb Tito',numbers:'Nombres',intro:'Este és el 3',home:'Torna a Inici',path:'va/',greeting:'Hola, soc Tito! Tria una porta.'},
    {id:'en',lang:'en-GB',label:'Talk to Tito',numbers:'Numbers',intro:'This is the 3',home:'Back to Home',path:'en/',greeting:'Hello, I’m Tito! Pick a door.'},
  ]){
-   await page.locator('#language').selectOption(info.id);
+   const option=group.locator('[data-language="'+info.id+'"]');
+   if(info.id==='en')await option.press('Enter');
+   else await option.tap();
+   assert.equal(await option.evaluate(e=>document.activeElement===e),true);
    if(info.id!=='es')await page.reload();
    assert.equal(await page.locator('html').getAttribute('lang'),info.lang);
-   assert.equal(await page.locator('#language').inputValue(),info.id);
+   assert.equal(await group.locator('[aria-pressed=true]').getAttribute('data-language'),info.id);
    assert.equal(await page.locator('#greeting-note').isVisible(),false);
    const mascot=page.getByRole('button',{name:info.label,exact:true});
    const box=await mascot.boundingBox(); assert.ok(box.width>=72&&box.height>=72);

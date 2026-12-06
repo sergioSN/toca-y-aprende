@@ -24,14 +24,23 @@
         <p id="greeting-note" data-text="hello" role="status" hidden></p>
       </header>
       <div id="doors" class="doors"></div>
-      <div class="language-choice">
-        <label for="language" data-text="language">Idioma</label>
-        <select id="language">
-          <option value="es" lang="es">Castellano</option>
-          <option value="va" lang="ca-valencia">Valencià</option>
-          <option value="en" lang="en-GB">English</option>
-        </select>
-      </div>
+      <fieldset id="language" class="language-choice">
+        <legend data-text="language">Idioma</legend>
+        <div class="language-buttons">
+          <button type="button" data-language="es" lang="es" aria-pressed="true">
+            <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path fill="#f1bf00" d="M0 0h60v40H0z"/><path fill="#aa151b" d="M0 0h60v10H0zm0 30h60v10H0z"/></svg>
+            <span>Castellano</span>
+          </button>
+          <button type="button" data-language="va" lang="ca-valencia" aria-pressed="false">
+            <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path fill="#ffd241" d="M0 0h60v40H0z"/><path fill="#c61c24" d="M12 4.5h48v4.4H12zm0 8.9h48v4.4H12zm0 8.8h48v4.4H12zm0 8.9h48v4.4H12z"/><path fill="#075a9c" d="M0 0h14v40H0z"/><path fill="#ffdb72" d="M12 0h2v40h-2zM3 19l1-5 3 2 3-2 1 5-2 3H5zm2 5h4v2H5z"/><circle cx="7" cy="7" r="1.5" fill="#ffdb72"/><circle cx="7" cy="33" r="1.5" fill="#ffdb72"/></svg>
+            <span>Valencià</span>
+          </button>
+          <button type="button" data-language="en" lang="en-GB" aria-pressed="false">
+            <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path fill="#c8102e" d="M0 0v3l30 20v-3L0 0zm60 0h-4L26 20h4L60 0zm0 40v-3L30 17v3l30 20zM0 40h4l30-20h-4L0 40z"/><path fill="#fff" d="M24 0h12v40H24zM0 14h60v12H0z"/><path fill="#c8102e" d="M26.5 0h7v40h-7zM0 16.5h60v7H0z"/></svg>
+            <span>English</span>
+          </button>
+        </div>
+      </fieldset>
       <div class="adult-tools">
         <button id="install" type="button" class="soft" data-text="install">Instalar app</button>
         <button id="update" type="button" class="soft update" hidden data-text="update">Actualizar app</button>
@@ -56,7 +65,7 @@
       <details class="adult"><summary data-text="family">Para familias</summary>
         <p data-text="familyGuide">Elegid un juego y tocad el altavoz para repetir. Cuando la app indique «Lista sin conexión», podéis jugar sin internet. Para instalarla, usad «Añadir a pantalla de inicio» o «Instalar» en el menú del navegador.</p>
         <p data-text="privacy">Solo se guarda en este navegador en qué símbolo quedarse. Sin cuentas, anuncios, seguimiento, micrófono ni cámara. Es un juego corto para compartir, no una evaluación.</p>
-        <p id="offline-state" role="status"></p><small data-text="version">Versión 10</small>
+        <p id="offline-state" role="status"></p><small data-text="version">Versión 11</small>
         <details id="more-games">
           <summary data-text="more">Más juegos</summary>
           <p data-text="moreHint">Práctica libre y contar manzanas. No hace falta para empezar las lecciones.</p>
