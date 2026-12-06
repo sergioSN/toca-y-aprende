@@ -3,15 +3,23 @@
 Juego gratuito para descubrir formas, números y vocales en Infantil (3–5 años).
 [Abrir la PWA](https://sergiosn.github.io/toca-y-aprende/).
 
-- **Formas:** círculo, cuadrado y triángulo. Toca la figura que ves y oyes.
-- **Números:** une número y cantidad contando manzanas. Del 1 al 5 al principio;
-  pueden salir del 6 al 10 tras tres aciertos a la primera en la ronda.
-- **Vocales:** A de avión, E de elefante, I de isla, O de oso y U de uvas.
+## Empezar de cero
 
-Hay cinco retos por ronda y siempre puedes repetir la consigna. No hay reloj,
-penalizaciones ni progresos guardados. Sin cuentas, publicidad, analítica,
-micrófono, cámara ni peticiones de la app a terceras partes. El sitio se aloja en
-GitHub Pages. No mide ni evalúa la preparación para Primaria.
+Elige una puerta: **Números**, **Formas** o **Vocales**. Cada una presenta
+un solo símbolo: primero mirarlo y oírlo, después reconocerlo con un modelo,
+probar el trazo y reconocerlo otra vez sin modelo (con ayuda si hace falta).
+No hay límite de tiempo, nota ni corrección del dibujo. El ojo demuestra el
+movimiento si no se puede o no se quiere dibujar.
+
+- Números: del **1 al 9**, en orden. No necesitas saber contar.
+- Formas: círculo, cuadrado y triángulo.
+- Vocales: A, E, I, O y U.
+
+Al salir se conserva solo el siguiente símbolo de las tres vías en el
+navegador; no se guarda tinta ni respuestas. En **Para familias → Más juegos**
+quedan los juegos libres de cinco rondas y de contar manzanas. No hay cuentas,
+publicidad, analítica, micrófono, cámara ni peticiones de la app a terceras
+partes. No es una evaluación de Infantil.
 
 ## Usar sin conexión e instalar
 
@@ -34,9 +42,9 @@ Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
-Con el historial de v2 disponible, arranca `python3 tests/upgrade_server.py`
+Con el historial de v3 disponible, arranca `python3 tests/upgrade_server.py`
 y ejecuta `node tests/browser-platform.mjs` para comprobar el aviso y el cambio
-de v2 a la versión candidata en la misma URL. No ejecutar el servidor de prueba
+de v3 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
 en producción.
 Pages publica desde `main`, raíz, sin compilación. No hay variables privadas.
 
@@ -51,3 +59,7 @@ falla, reproduce los clips incluidos. No se usan servicios de voz en la nube.
 La v3 muestra todo el texto de la app en mayúsculas con tildes.
 Las vocales llevan [un trazo de rotulador](docs/specs/2026-12-06-toca-v3-type-design.md);
 no hay que dibujar ni seguir un trazo para jugar.
+
+La v4 cambia la entrada a [lecciones guiadas desde cero](docs/specs/2026-12-06-first-steps-design.md).
+Consulta el [plan](docs/plans/2026-12-06-first-steps-plan.md) y
+[la evidencia](.work/sdd/2026-12-06-toca-v4-first/task-1-report.md).

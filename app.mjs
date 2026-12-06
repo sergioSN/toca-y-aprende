@@ -2,6 +2,7 @@
 import {round,answer,next} from './game.mjs';
 import {scenes,tito,shape,example,apple,homeIcon,speaker,vowelGlyph} from './art.mjs';
 import {bindInstall,createVoice} from './platform.mjs';
+import {bindLesson} from './lesson-ui.mjs';
 
 const $ = id => document.getElementById(id);
 const labels={shapes:'Formas',numbers:'Números',vowels:'Vocales'};
@@ -42,7 +43,7 @@ function promptKey(){
   return mode==='shapes'?target:mode==='vowels'?'vowel-'+target:'number-'+target;
 }
 function show(section){
-  for(const name of ['home','play','finish']) $(name).hidden=name!==section;
+  for(const name of ['home','play','finish','lesson']) $(name).hidden=name!==section;
 }
 function start(mode,button){
   state=round(mode);
@@ -93,16 +94,22 @@ function render(){
     return b;
   }));
 }
-for(const mode of Object.keys(labels)){
-  const b=document.createElement('button');
-  b.type='button';
-  b.className='door';
-  b.dataset.mode=mode;
-  b.setAttribute('aria-label',labels[mode]);
-  b.innerHTML=scenes[mode]+'<span>'+labels[mode]+'</span>';
-  b.addEventListener('click',()=>start(mode,b));
-  $('doors').append(b);
+const lesson=bindLesson({show,say:(key,text)=>speech.say(key,text),cancel:speech.cancel});
+function addDoors(target,fn){
+  for(const mode of Object.keys(labels)){
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='door';
+    b.dataset.mode=mode;
+    const label=target.id==='legacy-doors'&&mode==='numbers'?'Contar manzanas':labels[mode];
+    b.setAttribute('aria-label',label);
+    b.innerHTML=scenes[mode]+'<span>'+label+'</span>';
+    b.addEventListener('click',()=>fn(mode,b));
+    target.append(b);
+  }
 }
+addDoors($('doors'),lesson.start);
+addDoors($('legacy-doors'),start);
 $('greeting-art').innerHTML=tito();
 $('finish-art').innerHTML=tito(true);
 bindInstall(window,$('install'),$('install-guide'));
@@ -117,7 +124,7 @@ $('next').addEventListener('click',()=>{
   if(state.done){show('finish');$('done-title').focus();speak('done');}
   else {render();$('prompt').focus();speak(promptKey());}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape' && state) home();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lesson').hidden) lesson.leave();else if(state) home();}});
 window.addEventListener('pagehide',speech.cancel);
 if(navigator.share){
   $('share').hidden=false;

@@ -19,7 +19,7 @@
       <header class="cover">
         <div id="greeting-art" class="greeting-art" aria-hidden="true"></div>
         <h1 id="title" tabindex="-1">Toca y aprende<span>.</span></h1>
-        <p>Juega con Tito. Escucha, mira y toca.</p>
+        <p>Empieza de cero con Tito.</p>
       </header>
       <div id="doors" class="doors"></div>
       <div class="adult-tools">
@@ -33,9 +33,14 @@
       </section>
       <details class="adult"><summary>Para familias</summary>
         <p>Elegid un juego y tocad el altavoz para repetir. Cuando la app indique «Lista sin conexión», podéis jugar sin internet. Para instalarla, usad «Añadir a pantalla de inicio» o «Instalar» en el menú del navegador.</p>
-        <p>No hay cuentas, anuncios ni seguimiento en la app. Sin micrófono ni cámara. Es un juego corto para compartir, no una evaluación.</p>
+        <p>Solo se guarda en este navegador en qué símbolo quedarse. Sin cuentas, anuncios, seguimiento, micrófono ni cámara. Es un juego corto para compartir, no una evaluación.</p>
         <button id="share" type="button" class="soft" hidden>Compartir app</button>
-        <p id="offline-state" role="status"></p><small>Versión 3</small>
+        <p id="offline-state" role="status"></p><small>Versión 4</small>
+        <details id="more-games">
+          <summary>Más juegos</summary>
+          <p>Práctica libre y contar manzanas. No hace falta para empezar las lecciones.</p>
+          <div class="doors" id="legacy-doors"></div>
+        </details>
       </details>
     </section>
     <section id="play" aria-labelledby="prompt" hidden>
@@ -49,6 +54,27 @@
       <div id="choices" class="choices" aria-label="Opciones"></div>
       <p class="feedback" id="feedback" role="status"></p>
       <div class="actions"><button type="button" id="next" class="next" aria-label="Siguiente reto" hidden>➜</button></div>
+    </section>
+    <section id="lesson" aria-labelledby="lesson-heading" hidden>
+      <nav class="tools" aria-label="Controles de la lección">
+        <button type="button" id="lesson-home" class="tool" aria-label="Volver a Inicio"></button>
+        <span id="lesson-step" class="lesson-step"></span>
+        <button type="button" id="lesson-repeat" class="tool" aria-label="Repetir consigna"></button>
+      </nav>
+      <h2 tabindex="-1" id="lesson-heading"></h2>
+      <div id="lesson-model" class="lesson-model" aria-hidden="true"></div>
+      <div id="lesson-picks" class="choices" aria-label="Opciones"></div>
+      <div id="lesson-trace" hidden>
+        <div class="trace-board">
+          <svg id="lesson-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"></svg>
+        </div>
+        <div class="trace-actions">
+          <button type="button" class="tool" id="lesson-example" aria-label="Ver cómo se hace"></button>
+          <button type="button" class="tool" id="lesson-clear" aria-label="Borrar trazo"></button>
+        </div>
+      </div>
+      <p class="feedback" id="lesson-feedback" role="status"></p>
+      <div class="actions"><button type="button" id="lesson-next" class="next lesson-next" hidden></button></div>
     </section>
     <section id="finish" class="finish" aria-labelledby="done-title" hidden>
       <div id="finish-art" class="finish-art" aria-hidden="true"></div>
