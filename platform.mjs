@@ -89,3 +89,32 @@ export function bindInstall(win,button,guide){
   });
   refresh();
 }
+
+// @linked docs/specs/2026-12-06-toca-v8-share-design.md · SH-1–SH-3.
+export function bindShare(win,button,status,field){
+  const url=new URL('./',win.location.href).href;
+  field.value=url;
+  button.addEventListener('click',async()=>{
+    status.textContent='';
+    field.hidden=true;
+    if(typeof win.navigator.share==='function'){
+      try{
+        await win.navigator.share({title:'Toca y aprende',url});
+        return;
+      }catch(error){if(error?.name==='AbortError')return;}
+    }
+    try{
+      await win.navigator.clipboard.writeText(url);
+      status.textContent='Enlace copiado.';
+    }catch{
+      status.textContent='Selecciona y copia este enlace.';
+      field.hidden=false;
+      field.focus();
+      field.select();
+    }
+  });
+  field.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    field.hidden=true;status.textContent='';button.focus();
+  });
+}
