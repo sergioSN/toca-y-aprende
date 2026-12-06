@@ -105,7 +105,7 @@ try {
       const range=await fetch('./audio/circle.mp3',{headers:{Range:'bytes=0-31'}});
       return {manifest,scope:(await navigator.serviceWorker.ready).scope,count:(await cache.keys()).length,range:range.status,size:(await range.arrayBuffer()).byteLength};
     });
-    assert.equal(assets.count,62);
+    assert.equal(assets.count,63);
     assert.equal(assets.manifest.start_url,'./');
     assert.equal(assets.scope,url);
     assert.deepEqual([assets.range,assets.size],[206,32]);

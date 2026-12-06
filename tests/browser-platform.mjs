@@ -1,4 +1,4 @@
-// Expects a local server with v4 under /toca-y-aprende and valid /switch-candidate.
+// Expects a local server with v5 under /toca-y-aprende and valid /switch-candidate.
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const url=process.argv[2]||'http://127.0.0.1:8750/toca-y-aprende/';
@@ -6,6 +6,10 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefi
 try {
  const ctx=await browser.newContext({viewport:{width:320,height:640},hasTouch:true,isMobile:true});
  const page=await ctx.newPage();
+ // Isolate the explicit synthetic prompt case from optional browser heuristics.
+ await page.addInitScript(()=>window.addEventListener('beforeinstallprompt',event=>{
+   if(event.isTrusted){event.preventDefault();event.stopImmediatePropagation();}
+ },true));
  await page.goto(url);
  await page.waitForFunction(()=>navigator.serviceWorker.controller);
  await page.getByRole('button',{name:'Formas'}).tap();
@@ -21,10 +25,12 @@ try {
  const upgrade=page.getByRole('button',{name:'Actualizar app'});
  await upgrade.waitFor();
  await upgrade.tap();
+ await page.waitForFunction(()=>!!document.querySelector('link[as=font]'));
+ await page.evaluate(()=>document.fonts.ready);
  await page.getByRole('button',{name:'Instalar app'}).waitFor();
  await page.waitForFunction(async()=>{
    const keys=(await caches.keys()).filter(k=>k.startsWith('toca-y-aprende:'));
-   return keys.length===1 && keys[0].endsWith(':v5');
+   return keys.length===1 && keys[0].endsWith(':v6');
  });
  const install=page.getByRole('button',{name:'Instalar app'});
  await install.tap();
@@ -46,5 +52,5 @@ try {
  await page.reload();
  await page.getByRole('button',{name:'Vocales'}).tap();
  await page.getByRole('heading',{name:/Esta es la A/i}).waitFor();
- console.log('v4→v5: actualización voluntaria, ronda preservada hasta volver a Inicio, v5 abre offline. Instalación nativa simulada + ayuda OK.');
+ console.log('v5→v6: actualización voluntaria, ronda preservada hasta volver a Inicio, v6 abre offline. Instalación nativa simulada + ayuda OK.');
 } finally {await browser.close();}

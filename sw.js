@@ -1,7 +1,7 @@
 // @linked docs/specs/2026-12-06-mvp-design.md · TA-4
 const root = new URL(self.registration.scope);
 const prefix = 'toca-y-aprende:' + root.pathname + ':';
-const cacheName = prefix + 'v5';
+const cacheName = prefix + 'v6';
 const shell = new URL('index.html',root).href;
 const audio = ['circle','square','triangle','retry','good','done','trace-guide',
   ...['circle','square','triangle',...'AEIOU'].map(v=>'intro-'+v),
@@ -9,7 +9,7 @@ const audio = ['circle','square','triangle','retry','good','done','trace-guide',
   ...[...'AEIOU'].map(v=>'vowel-'+v),
   ...Array.from({length:10},(_,i)=>'number-'+(i+1))];
 const assets = new Set(['index.html','style.css','app.mjs','game.mjs','art.mjs','platform.mjs','lesson.mjs','lesson-ui.mjs','trace.mjs',
-  'manifest.webmanifest','icons/icon.svg','icons/apple-touch.png','icons/192.png','icons/512.png',
+  'manifest.webmanifest','fonts/fredoka-es.woff2','icons/icon.svg','icons/apple-touch.png','icons/192.png','icons/512.png',
   ...audio.map(v=>'audio/'+v+'.mp3')].map(path=>new URL(path,root).href));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll([...assets].map(url=>new Request(url,{cache:'reload'})))));

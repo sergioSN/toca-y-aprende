@@ -104,3 +104,25 @@ main,main button{text-transform:uppercase}
 .reset-panel p{margin:0 0 4px}
 #reset-status:empty{display:none}
 .audio-status{color:#633589;font-size:.86rem;text-align:center;font-weight:810;margin:12px auto 0}
+/* @linked docs/specs/2026-12-06-toca-v6-friendly-design.md */
+@font-face{font-family:Fredoka;src:url('./fonts/fredoka-es.woff2') format('woff2');font-style:normal;font-weight:500 700;font-display:swap}
+.cover h1,.cover p,.door,#lesson-heading,.lesson-step,#lesson-next,#prompt,.finish h2,.feedback{font-family:Fredoka,system-ui,sans-serif}
+.cover{padding:10px 0 17px}
+.greeting-art{width:clamp(112px,35vw,166px)}
+.cover h1{font-size:clamp(1.95rem,7.9vw,4rem);font-weight:700;letter-spacing:-.025em;color:#3b2552}
+.cover p{font-size:clamp(.95rem,4.35vw,1.28rem);font-weight:550;color:#694769;margin-top:8px}
+.door{border-radius:29px;font-weight:660;border-color:#523961;box-shadow:0 6px #523961;color:#392548}
+.door:active{box-shadow:0 2px #523961;transform:translateY(4px)}
+.door[data-mode="shapes"]{background:#ffdf8d}
+.door[data-mode="numbers"]{background:#c9e8a9}
+.door[data-mode="vowels"]{background:#facfe4}
+#lesson-heading,#prompt{font-weight:650;color:#38244d}
+.lesson-step{font-weight:650;color:#64356f;background:#f6e5f4;border-radius:20px;padding:4px 11px;letter-spacing:.04em}
+.lesson-model{border:2px solid #946db0;border-radius:30px;background:#f6e5fb}
+.lesson-next{font-weight:630;letter-spacing:.025em}
+.trace-board{background:#fffaf0;border:2px solid #78568f;border-radius:26px}
+.trace-rail{fill:none;stroke:#ebd9f0;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.trace-guide{stroke:#9471a9;stroke-width:1.55;stroke-dasharray:1.1 2.1}
+.trace-start .trace-first-dot{fill:#ffd05c;stroke:#613a6f;stroke-width:1.4}
+.trace-first-arrow{fill:none;stroke:#674171;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.trace-example .trace-pencil{stroke-width:0;pointer-events:none}
