@@ -9,3 +9,4 @@
 - [V4: lecciones desde cero](specs/2026-12-06-first-steps-design.md) · [Plan](plans/2026-12-06-first-steps-plan.md) · [Evidencia](../.work/sdd/2026-12-06-toca-v4-first/task-1-report.md)
 - [Voz, iconos y reinicio v5](specs/2026-12-06-toca-v5-voice-design.md) · [Plan](plans/2026-12-06-toca-v5-voice-plan.md) · [Pruebas](../.work/sdd/2026-12-06-toca-v5-voice/task-1-report.md)
 - [V6: portada y guía visual del trazo](specs/2026-12-06-toca-v6-friendly-design.md) · [Referentes](trazo-referentes.md) · [Plan](plans/2026-12-06-toca-v6-friendly-plan.md) · [Pruebas](../.work/sdd/2026-12-06-toca-v6/task-1-report.md)
+- [V7: primero mirar y trazar](specs/2026-12-06-toca-v7-trace-first-design.md) · [Plan](plans/2026-12-06-toca-v7-trace-first-plan.md) · [Evidencia](../.work/sdd/2026-12-06-toca-v7/task-1-report.md)

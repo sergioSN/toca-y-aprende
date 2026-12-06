@@ -126,3 +126,8 @@ main,main button{text-transform:uppercase}
 .trace-start .trace-first-dot{fill:#ffd05c;stroke:#613a6f;stroke-width:1.4}
 .trace-first-arrow{fill:none;stroke:#674171;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 .trace-example .trace-pencil{stroke-width:0;pointer-events:none}
+
+/* @linked docs/specs/2026-12-06-toca-v7-trace-first-design.md · TR-2, TR-4 */
+.home-reset{margin:0 auto 12px;text-align:center}
+.reset-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;background:#ffe5ef;color:#472858}
+.trace-actions .tool:disabled{opacity:.55}

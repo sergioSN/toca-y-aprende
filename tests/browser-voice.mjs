@@ -31,14 +31,19 @@ try {
  await button('Repetir consigna').tap();
  assert.equal(await page.evaluate(()=>window.invocations),1);
  await page.waitForFunction(()=>window.heard.some(([ev,src])=>ev==='ended'&&src.endsWith('intro-1.mp3')));
- await button('Repetir consigna').tap();
- await page.waitForFunction(()=>window.heard.filter(([ev,src])=>ev==='playing'&&src.endsWith('intro-1.mp3')).length===2);
+ await page.waitForFunction(()=>document.getElementById('lesson-step').textContent==='Tu turno');
+ if(!await page.evaluate(()=>window.heard.some(([ev,src])=>ev==='playing'&&src.endsWith('trace-guide.mp3')))){
+   await button('Repetir consigna').tap();
+ }
+ await page.waitForFunction(()=>window.heard.some(([ev,src])=>ev==='ended'&&src.endsWith('trace-guide.mp3')));
  await button('Volver a Inicio').tap();
  await page.evaluate(()=>{
    for(const [mode,level] of Object.entries({numbers:6,vowels:3,shapes:2}))localStorage.setItem('toca-y-aprende:first-steps:'+mode,level);
    localStorage.setItem('unrelated','stays');
  });
- await page.getByText('Para familias',{exact:true}).tap();
+ assert.equal(await page.locator('.adult').getAttribute('open'),null);
+ const resetBox=await button('Volver a empezar').boundingBox();
+ assert.ok(resetBox.y+resetBox.height<640);
  await button('Volver a empezar').tap();
  await button('Cancelar').tap();
  assert.equal(await page.evaluate(()=>localStorage.getItem('toca-y-aprende:first-steps:numbers')),'6');
@@ -48,7 +53,7 @@ try {
  assert.equal(await page.evaluate(()=>localStorage.getItem('unrelated')),'stays');
  for(const [mode,title] of [['Números','Este es el 1'],['Formas','Este es el círculo'],['Vocales','Esta es la A']]){
    await chooser(mode).tap();
-   assert.equal(await page.locator('#lesson-heading').textContent(),title);
+   await page.getByRole('heading',{name:title,exact:true}).waitFor();
    await button('Volver a Inicio').tap();
  }
  assert.deepEqual(errors,[]);

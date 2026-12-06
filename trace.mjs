@@ -1,3 +1,4 @@
+// @linked docs/specs/2026-12-06-toca-v7-trace-first-design.md · TR-1, TR-2.
 // @linked docs/specs/2026-12-06-toca-v6-friendly-design.md · AM-3
 import { vowelStrokes } from './art.mjs';
 const numberPaths=[
@@ -38,21 +39,20 @@ export const makeInkPath=points=>points.length
 export function numeralGlyph(n) {
   return '<svg class="lesson-glyph" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">'+numberPaths[n-1].map(d=>'<path d="'+d+'"/>').join('')+'</g></svg>';
 }
-export function bindTrace({svg,heading,example,clearButton,onPractice}){
+export function bindTrace({svg,clearButton,onReady}){
   let mode=null,index=0,pointer=null,points=[],line=null,sample=[],startAt=null,frame=0;
-  let inkGroup,demoGroup;
+  let inkGroup,demoGroup,timer,ready=false;
   const resetPointer=(release=true)=>{
     const old=pointer;
     pointer=null;points=[];line=null;
     if(release && old!==null && svg.hasPointerCapture?.(old)) svg.releasePointerCapture(old);
   };
   function stopDemo(){
-    cancelAnimationFrame(frame);frame=0;demoGroup?.replaceChildren();
+    cancelAnimationFrame(frame);frame=0;clearTimeout(timer);demoGroup?.replaceChildren();
   }
   function draw(){
-    resetPointer();stopDemo();
+    ready=false;resetPointer();stopDemo();
     const entry=TRACE_DECKS[mode][index];
-    heading.textContent=entry.label;
     svg.setAttribute('aria-label','Guía para repasar '+entry.label);
     const rails=node('g',{class:'trace-rail'});
     const guides=node('g',{class:'trace-guide'});
@@ -80,7 +80,7 @@ export function bindTrace({svg,heading,example,clearButton,onPractice}){
   function open(kind,position){mode=kind;index=position;draw();}
   function close(){resetPointer();stopDemo();mode=null;svg.replaceChildren();}
   function onPointer(e){
-    if(mode===null||pointer!==null||e.button!==0) return;
+    if(mode===null||!ready||pointer!==null||e.button!==0) return;
     const pos=tracePoint(e.clientX,e.clientY,svg.getBoundingClientRect());
     if(!pos) return;
     stopDemo();
@@ -102,22 +102,22 @@ export function bindTrace({svg,heading,example,clearButton,onPractice}){
   svg.addEventListener('pointerup',e=>{
     if(e.pointerId!==pointer) return;
     move(e);
-    const started=points[0];
-    const drew=points.some(p=>Math.hypot(p[0]-started[0],p[1]-started[1])>=3);
     resetPointer(false);
-    if(drew) onPractice('ink');
   });
   for(const event of ['pointercancel','lostpointercapture']){
     svg.addEventListener(event,e=>{if(e.pointerId===pointer) resetPointer(false);});
   }
   window.addEventListener('blur',resetPointer);
-  clearButton.addEventListener('click',()=>{if(mode){resetPointer();stopDemo();inkGroup.replaceChildren();}});
-  example.addEventListener('click',()=>{
+  clearButton.addEventListener('click',()=>{if(ready){resetPointer();inkGroup.replaceChildren();}});
+  function demonstrate(){
     if(!mode) return;
-    resetPointer();stopDemo();
+    ready=false;resetPointer();stopDemo();
+    const finish=()=>{
+      stopDemo();ready=true;onReady();
+    };
     const elements=sample.map(attrs=>node('path',attrs));
     demoGroup.append(...elements);
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){onPractice('example');return;}
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setTimeout(finish,850);return;}
     const lengths=elements.map(el=>el.getTotalLength());
     const pencil=node('g',{class:'trace-pencil','aria-hidden':'true'});
     pencil.append(node('path',{d:'M0 0L2.5 -6 11 -14 15 -10 6 -1Z',fill:'#ffd16a',stroke:'#693b55','stroke-width':.85}),
@@ -136,9 +136,9 @@ export function bindTrace({svg,heading,example,clearButton,onPractice}){
         const tip=elements[i].getPointAtLength(lengths[i]*(elapsed-i));
         pencil.setAttribute('transform','translate('+(tip.x+inset)+' '+(tip.y+inset)+')');
         frame=requestAnimationFrame(step);
-      }else{pencil.remove();frame=0;onPractice('example');}
+      }else finish();
     };
     frame=requestAnimationFrame(step);
-  });
-  return {open,close};
+  }
+  return {open,close,demonstrate};
 }

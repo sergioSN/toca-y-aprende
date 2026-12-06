@@ -6,10 +6,10 @@ Juego gratuito para descubrir formas, números y vocales en Infantil (3–5 año
 ## Empezar de cero
 
 Elige una puerta: **Números**, **Formas** o **Vocales**. Cada una presenta
-un solo símbolo: primero mirarlo y oírlo, después reconocerlo con un modelo,
-probar el trazo y reconocerlo otra vez sin modelo (con ayuda si hace falta).
-No hay límite de tiempo, nota ni corrección del dibujo. El ojo demuestra el
-movimiento si no se puede o no se quiere dibujar.
+un solo símbolo: el lápiz lo dibuja automáticamente. Al terminar, puedes
+repasar con el dedo, borrar o repetir la muestra con el ojo. Después, **Jugar**
+abre el reto de reconocerlo, con una pista si hace falta. No se puntúa el gesto
+ni hace falta dibujar para seguir.
 
 - Números: del **1 al 9**, en orden. No necesitas saber contar.
 - Formas: círculo, cuadrado y triángulo.
@@ -42,9 +42,9 @@ Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
-Con el historial de v5 disponible, arranca `python3 tests/upgrade_server.py`
+Con el historial de v6 disponible, arranca `python3 tests/upgrade_server.py`
 y ejecuta `node tests/browser-platform.mjs` para comprobar el aviso y el cambio
-de v5 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
+de v6 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
 en producción.
 Pages publica desde `main`, raíz, sin compilación. No hay variables privadas.
 
@@ -65,14 +65,13 @@ Consulta el [plan](docs/plans/2026-12-06-first-steps-plan.md) y
 [la evidencia](.work/sdd/2026-12-06-toca-v4-first/task-1-report.md).
 
 La [v5](docs/specs/2026-12-06-toca-v5-voice-design.md) cambia la locución y
-muestra cifras y letras directamente en Inicio. En **Para familias → Volver
-a empezar**, confirma para reiniciar las tres lecciones solo en ese navegador.
-No hace falta desinstalar ni borrar los datos del sitio.
+muestra cifras y letras directamente en Inicio. En v7 el botón **Volver a empezar** se ve directamente en Inicio. Una
+confirmación protege el progreso de las tres lecciones de ese navegador.
 
 La [v6](docs/specs/2026-12-06-toca-v6-friendly-design.md) incorpora el jardín
 de Tito, tipografía infantil y el ejemplo de lápiz. El punto amarillo señala
 dónde empezar; la flecha marca la primera dirección, sin evaluar el dibujo.
-Pulsad el ojo para ver una demostración breve. Con movimiento reducido se
+Desde v7 la demostración empieza sola y el ojo permite repetirla. Con movimiento reducido se
 muestra el recorrido completo sin mover el lápiz.
 Consulta los [referentes de trazo](docs/trazo-referentes.md).
 
@@ -80,3 +79,5 @@ Fredoka de [Google Fonts, revisión fijada](https://github.com/google/fonts/tree
 empaquetada en `fonts/fredoka-es.woff2` (Latin; pesos 500–700, ancho 100).
 Se conservan tildes, ñ, ü, ¿ e ¡. Licencia [OFL 1.1](fonts/Fredoka-OFL.txt).
 Las letras que se trazan no dependen de la fuente: son dibujos propios.
+
+[V7: primero mirar y trazar](docs/specs/2026-12-06-toca-v7-trace-first-design.md) · [Pruebas](.work/sdd/2026-12-06-toca-v7/task-1-report.md).

@@ -36,35 +36,31 @@ try {
     const current=deck[i];
     assert.equal(await step.textContent(),'Mira');
     assert.ok((await prompt.textContent()).endsWith(current));
-    if(i===0){
-     await page.waitForFunction(()=>window.clips.some(s=>/intro-(1|circle|A)\.mp3$/.test(s)));
-     assert.equal(await pick.isVisible(),false);
-    }
-    await next.tap();
-    assert.equal(await step.textContent(),'Busca');
-    assert.equal(await model.isVisible(),true);
-    assert.deepEqual((await pick.locator('button').evaluateAll(bs=>bs.map(b=>b.dataset.value))).sort(),[current,i===0?'star':deck[i-1]].sort().map(v=>({estrella:'star','círculo':'circle',cuadrado:'square','triángulo':'triangle'}[v]??v)).sort());
-    await pick.getByRole('button',{name:current,exact:true}).tap();
-    await next.tap();
-    assert.equal(await step.textContent(),'Repasa');
+    assert.equal(await pick.isVisible(),false);
     assert.equal(await next.isVisible(),false);
     const svg=page.locator('#lesson-svg'), box=await svg.boundingBox();
     assert.ok(box.width>=230);
+    const draw=async()=>{
+      const x=box.x+box.width*.4,y=box.y+box.height*.2;
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+23,y:y+43}]});
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    };
     if(i===0){
-     const x=box.x+box.width*.4,y=box.y+box.height*.2;
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+23,y:y+43}]});
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-     assert.equal(await svg.locator('.trace-ink path').count(),1);
-    }else{
-     await button('Ver cómo se hace').tap();
-     assert.ok(await svg.locator('.trace-example path').count());
+     await draw();
+     assert.equal(await svg.locator('.trace-ink path').count(),0);
+     await page.waitForFunction(()=>window.clips.some(s=>/intro-(1|circle|A)\.mp3$/.test(s)));
     }
     await next.waitFor({state:'visible'});
+    assert.equal(await step.textContent(),'Tu turno');
+    if(i===0){
+     await draw();
+     assert.equal(await svg.locator('.trace-ink path').count(),1);
+    }
     await next.tap();
-    await page.waitForFunction(()=>document.querySelector('#lesson-step').textContent==='Ahora tú',null,{timeout:3500});
-    assert.equal(await step.textContent(),'Ahora tú');
+    await page.waitForFunction(()=>document.querySelector('#lesson-step').textContent==='Busca',null,{timeout:3500});
     assert.equal(await model.isVisible(),false);
+    assert.deepEqual((await pick.locator('button').evaluateAll(bs=>bs.map(b=>b.dataset.value))).sort(),[current,i===0?'star':deck[i-1]].map(v=>({'círculo':'circle',cuadrado:'square','triángulo':'triangle'}[v]??v)).sort());
     if(i===0){
      await pick.getByRole('button',{name:'estrella',exact:true}).tap();
      assert.equal(await model.isVisible(),true);
