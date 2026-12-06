@@ -25,6 +25,15 @@ try {
   await page.reload();
   const share=page.getByRole('button',{name:'Compartir app'});
   assert.equal(await share.isVisible(),true);
+  assert.equal(await share.locator('svg').count(),1);
+  assert.equal((await share.textContent()).trim(),'');
+  const flagRow=await page.locator('#language').boundingBox();
+  const cover=await page.locator('.cover').boundingBox();
+  const shareBox=await share.boundingBox();
+  assert.ok(flagRow.y+flagRow.height<=cover.y);
+  assert.ok(shareBox.y+shareBox.height<=cover.y);
+  assert.ok(shareBox.x>=flagRow.x+flagRow.width);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   const box=await share.boundingBox();
   assert.ok(box&&box.width>=72&&box.height>=72&&box.y+box.height<=640);
   assert.equal(await page.locator('.adult').getAttribute('open'),null);
