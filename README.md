@@ -85,3 +85,5 @@ Se conservan tildes, ñ, ü, ¿ e ¡. Licencia [OFL 1.1](fonts/Fredoka-OFL.txt).
 Las letras que se trazan no dependen de la fuente: son dibujos propios.
 
 [V7: primero mirar y trazar](docs/specs/2026-12-06-toca-v7-trace-first-design.md) · [Pruebas](.work/sdd/2026-12-06-toca-v7/task-1-report.md).
+
+La v9 usa a Tito como [icono de instalación](docs/specs/2026-12-06-toca-v9-icon-design.md).

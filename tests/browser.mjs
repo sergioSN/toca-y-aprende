@@ -103,9 +103,15 @@ try {
       const keys=await caches.keys(), cache=await caches.open(keys.find(k=>k.startsWith('toca-y-aprende:')));
       const manifest=await (await fetch('./manifest.webmanifest')).json();
       const range=await fetch('./audio/circle.mp3',{headers:{Range:'bytes=0-31'}});
-      return {manifest,scope:(await navigator.serviceWorker.ready).scope,count:(await cache.keys()).length,range:range.status,size:(await range.arrayBuffer()).byteLength};
+      const icons=await Promise.all([...manifest.icons.map(icon=>icon.src),document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')].map(async src=>{
+        const blob=await (await fetch(src)).blob();
+        const bmp=await createImageBitmap(blob);
+        return [src,bmp.width,bmp.height];
+      }));
+      return {manifest,icons,scope:(await navigator.serviceWorker.ready).scope,count:(await cache.keys()).length,range:range.status,size:(await range.arrayBuffer()).byteLength};
     });
     assert.equal(assets.count,63);
+    assert.deepEqual(assets.icons,[['./icons/tito-192.png',192,192],['./icons/tito-512.png',512,512],['./icons/tito-apple.png',180,180]]);
     assert.equal(assets.manifest.start_url,'./');
     assert.equal(assets.scope,url);
     assert.deepEqual([assets.range,assets.size],[206,32]);

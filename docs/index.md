@@ -11,3 +11,5 @@
 - [V6: portada y guía visual del trazo](specs/2026-12-06-toca-v6-friendly-design.md) · [Referentes](trazo-referentes.md) · [Plan](plans/2026-12-06-toca-v6-friendly-plan.md) · [Pruebas](../.work/sdd/2026-12-06-toca-v6/task-1-report.md)
 - [V7: primero mirar y trazar](specs/2026-12-06-toca-v7-trace-first-design.md) · [Plan](plans/2026-12-06-toca-v7-trace-first-plan.md) · [Evidencia](../.work/sdd/2026-12-06-toca-v7/task-1-report.md)
 - [V8: compartir desde Inicio](specs/2026-12-06-toca-v8-share-design.md)
+
+- [V9: icono de Tito](specs/2026-12-06-toca-v9-icon-design.md)
