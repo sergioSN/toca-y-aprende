@@ -34,9 +34,9 @@ Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
-Con el historial de v1 disponible, arranca `python3 tests/upgrade_server.py`
+Con el historial de v2 disponible, arranca `python3 tests/upgrade_server.py`
 y ejecuta `node tests/browser-platform.mjs` para comprobar el aviso y el cambio
-de v1 a la versión candidata en la misma URL. No ejecutar el servidor de prueba
+de v2 a la versión candidata en la misma URL. No ejecutar el servidor de prueba
 en producción.
 Pages publica desde `main`, raíz, sin compilación. No hay variables privadas.
 
@@ -47,3 +47,7 @@ el audio, no el motor); [script reproducible](scripts/voice.py)
 (`espeakng-loader==0.2.4`, `ffmpeg`). La v2 prefiere una voz en español marcada como local por el móvil (al estilo
 de LeoCartas, sin reutilizar su código ni sus recursos). Si no hay voz local o
 falla, reproduce los clips incluidos. No se usan servicios de voz en la nube.
+
+La v3 muestra todo el texto de la app en mayúsculas con tildes.
+Las vocales llevan [un trazo de rotulador](docs/specs/2026-12-06-toca-v3-type-design.md);
+no hay que dibujar ni seguir un trazo para jugar.

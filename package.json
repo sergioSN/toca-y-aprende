@@ -1,1 +1,1 @@
-{"name":"toca-y-aprende","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"}}
+{"name":"toca-y-aprende","version":"3.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"}}
