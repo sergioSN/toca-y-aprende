@@ -58,3 +58,19 @@ export function vowelGlyph(letter){
   const stroke=vowelStrokes[letter];
   return stroke?'<svg class="vowel-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="'+stroke+'" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
 }
+// @linked docs/specs/2026-12-06-toca-v5-voice-design.md · VO-3.
+const letters=(paths,width='4.4')=>frame('<g fill="none" stroke="#43285d" stroke-width="'+width+'">'+paths.map(d=>'<path d="'+d+'"/>').join('')+'</g>','0 0 100 72');
+export const directSigns={
+  numbers:letters([
+    'M10 31l9-10v35',
+    'M35 30c2-13 25-13 25 0 0 9-17 16-25 26h25',
+    'M72 23c6-4 19-4 21 5 1 7-5 9-11 10 5 0 12 3 12 9 0 12-15 13-22 8',
+  ],'5.8'),
+  vowels:letters([
+    'M7 30 18 7l11 23M11 23h14',
+    'M62 7H43v23h19M43 18h14',
+    'M74 7h18M83 7v23M74 30h18',
+    'M29 40c-8 0-13 5-13 12s5 12 13 12 13-5 13-12-5-12-13-12Z',
+    'M59 40v13c0 7 4 11 11 11s11-4 11-11V40',
+  ]),
+};

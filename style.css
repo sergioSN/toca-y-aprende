@@ -100,3 +100,7 @@ main,main button{text-transform:uppercase}
 .lesson-picture{width:40%;max-width:64px;display:grid}
 .lesson-picture svg{width:100%;height:auto}
 .lesson-model.is-placeholder{visibility:hidden}
+.reset-panel{padding:10px;border:1.5px solid var(--line);border-radius:16px;background:var(--cream)}
+.reset-panel p{margin:0 0 4px}
+#reset-status:empty{display:none}
+.audio-status{color:#633589;font-size:.86rem;text-align:center;font-weight:810;margin:12px auto 0}

@@ -7,3 +7,4 @@
 - [Evidencia V2-1–V2-4](../.work/sdd/2026-12-06-toca-v2/task-1-report.md)
 - [Mayúsculas y vocales de rotulador v3](specs/2026-12-06-toca-v3-type-design.md)
 - [V4: lecciones desde cero](specs/2026-12-06-first-steps-design.md) · [Plan](plans/2026-12-06-first-steps-plan.md) · [Evidencia](../.work/sdd/2026-12-06-toca-v4-first/task-1-report.md)
+- [Voz, iconos y reinicio v5](specs/2026-12-06-toca-v5-voice-design.md) · [Plan](plans/2026-12-06-toca-v5-voice-plan.md) · [Pruebas](../.work/sdd/2026-12-06-toca-v5-voice/task-1-report.md)

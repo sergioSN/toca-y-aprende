@@ -1,42 +1,21 @@
 // @linked docs/specs/2026-12-06-toca-v2-design.md · V2-1–V2-4
 import {round,answer,next} from './game.mjs';
-import {scenes,tito,shape,example,apple,homeIcon,speaker,vowelGlyph} from './art.mjs';
-import {bindInstall,createVoice} from './platform.mjs';
-import {bindLesson} from './lesson-ui.mjs';
+import {scenes,directSigns,tito,shape,example,apple,homeIcon,speaker,vowelGlyph} from './art.mjs';
+import {bindInstall,createClipVoice} from './platform.mjs';
+import {bindLesson,bindProgressReset} from './lesson-ui.mjs';
 
 const $ = id => document.getElementById(id);
 const labels={shapes:'Formas',numbers:'Números',vowels:'Vocales'};
 const forms={circle:'círculo',square:'cuadrado',triangle:'triángulo'};
 const words={A:'avión',E:'elefante',I:'isla',O:'oso',U:'uvas'};
-const sound=new Audio();
-let state, launcher, voicePlay=0;
-
-function stopVoice(){voicePlay++;sound.pause();}
-function playClip(key){
-  stopVoice();
-  const attempt=voicePlay;
-  sound.src='./audio/'+key+'.mp3';
-  sound.play().catch(()=>{
-    if(attempt===voicePlay && !$('play').hidden && !$('feedback').textContent) {
-      $('feedback').textContent='Puedes repetir con el altavoz.';
-    }
-  });
-}
-const speech=createVoice({
-  engine:window.speechSynthesis,
-  make:typeof SpeechSynthesisUtterance==='function'?text=>new SpeechSynthesisUtterance(text):null,
-  play:playClip,pause:stopVoice,
-});
-const numbers=['','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
-const responses={retry:'Prueba otra vez.',good:'¡Muy bien!',done:'¡Lo hiciste!'};
+let state, launcher;
+const speech=createClipVoice({onState:status=>{
+  const message=$('audio-status');
+  message.textContent=status==='retry'?'No se ha podido reproducir. Toca el altavoz otra vez.':'';
+  message.hidden=status!=='retry';
+}});
 function speak(key){
-  const target=state?.card.target;
-  const phrase=responses[key] || (
-    state.mode==='shapes'?'Toca el '+forms[target]+'.':
-    state.mode==='numbers'?'Busca '+numbers[target]+(target===1?' manzana.':' manzanas.'):
-    'Toca la '+target.toLowerCase()+'. '+target.toLowerCase()+' de '+words[target]+'.'
-  );
-  speech.say(key,phrase);
+  speech.say(key,{soft:['retry','good','done'].includes(key)});
 }
 function promptKey(){
   const {mode,card:{target}}=state;
@@ -94,7 +73,8 @@ function render(){
     return b;
   }));
 }
-const lesson=bindLesson({show,say:(key,text)=>speech.say(key,text),cancel:speech.cancel});
+const lesson=bindLesson({show,say:speak,cancel:speech.cancel});
+bindProgressReset({button:$('reset-open'),panel:$('reset-panel'),yes:$('reset-yes'),no:$('reset-no'),status:$('reset-status')});
 function addDoors(target,fn){
   for(const mode of Object.keys(labels)){
     const b=document.createElement('button');
@@ -103,7 +83,7 @@ function addDoors(target,fn){
     b.dataset.mode=mode;
     const label=target.id==='legacy-doors'&&mode==='numbers'?'Contar manzanas':labels[mode];
     b.setAttribute('aria-label',label);
-    b.innerHTML=scenes[mode]+'<span>'+label+'</span>';
+    b.innerHTML=(target.id==='doors'&&directSigns[mode]||scenes[mode])+'<span>'+label+'</span>';
     b.addEventListener('click',()=>fn(mode,b));
     target.append(b);
   }

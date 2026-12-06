@@ -35,7 +35,14 @@
         <p>Elegid un juego y tocad el altavoz para repetir. Cuando la app indique «Lista sin conexión», podéis jugar sin internet. Para instalarla, usad «Añadir a pantalla de inicio» o «Instalar» en el menú del navegador.</p>
         <p>Solo se guarda en este navegador en qué símbolo quedarse. Sin cuentas, anuncios, seguimiento, micrófono ni cámara. Es un juego corto para compartir, no una evaluación.</p>
         <button id="share" type="button" class="soft" hidden>Compartir app</button>
-        <p id="offline-state" role="status"></p><small>Versión 4</small>
+        <p id="offline-state" role="status"></p><small>Versión 5</small>
+        <button id="reset-open" class="soft" type="button" aria-expanded="false" aria-controls="reset-panel">Volver a empezar</button>
+        <div id="reset-panel" class="reset-panel" hidden>
+          <p>Se reiniciarán los tres juegos en este navegador: 1, círculo y A.</p>
+          <button type="button" id="reset-no" class="soft">Cancelar</button>
+          <button type="button" id="reset-yes" class="soft">Sí, reiniciar progreso</button>
+        </div>
+        <p id="reset-status" role="status"></p>
         <details id="more-games">
           <summary>Más juegos</summary>
           <p>Práctica libre y contar manzanas. No hace falta para empezar las lecciones.</p>
@@ -85,6 +92,7 @@
         <button type="button" id="again" class="next" aria-label="Jugar otra ronda">↻</button>
       </div>
     </section>
+    <p id="audio-status" class="audio-status" role="status" hidden></p>
   </main>
 </body>
 </html>

@@ -25,3 +25,8 @@ export function advance(s){
  if(s.phase==='recall'&&s.matched){s.phase='complete';return s.phase;}
  return null;
 }
+
+export const progressKey=mode=>'toca-y-aprende:first-steps:'+mode;
+export function resetProgress(storage){
+ for(const mode of Object.keys(DECK))storage.removeItem(progressKey(mode));
+}

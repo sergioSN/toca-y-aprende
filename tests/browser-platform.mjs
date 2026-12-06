@@ -1,4 +1,4 @@
-// Expects a local server with v3 under /toca-y-aprende and valid /switch-candidate.
+// Expects a local server with v4 under /toca-y-aprende and valid /switch-candidate.
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const url=process.argv[2]||'http://127.0.0.1:8750/toca-y-aprende/';
@@ -9,13 +9,14 @@ try {
  await page.goto(url);
  await page.waitForFunction(()=>navigator.serviceWorker.controller);
  await page.getByRole('button',{name:'Formas'}).tap();
- await page.getByRole('heading',{name:/Toca el/}).waitFor();
- const played=await page.locator('#prompt').textContent();
+ await page.locator('#lesson-next').tap();
+ await page.getByRole('heading',{name:/Toca el/i}).waitFor();
+ const played=await page.locator('#lesson-heading').textContent();
  await page.request.post(new URL('/switch-candidate',url).href);
  await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update();});
  await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting);
  assert.equal(await page.getByRole('button',{name:'Actualizar app'}).isVisible(),false);
- assert.equal(await page.locator('#prompt').textContent(),played);
+ assert.equal(await page.locator('#lesson-heading').textContent(),played);
  await page.getByRole('button',{name:'Volver a Inicio'}).tap();
  const upgrade=page.getByRole('button',{name:'Actualizar app'});
  await upgrade.waitFor();
@@ -23,7 +24,7 @@ try {
  await page.getByRole('button',{name:'Instalar app'}).waitFor();
  await page.waitForFunction(async()=>{
    const keys=(await caches.keys()).filter(k=>k.startsWith('toca-y-aprende:'));
-   return keys.length===1 && keys[0].endsWith(':v4');
+   return keys.length===1 && keys[0].endsWith(':v5');
  });
  const install=page.getByRole('button',{name:'Instalar app'});
  await install.tap();
@@ -45,5 +46,5 @@ try {
  await page.reload();
  await page.getByRole('button',{name:'Vocales'}).tap();
  await page.getByRole('heading',{name:/Esta es la A/i}).waitFor();
- console.log('v3→v4: actualización voluntaria, ronda preservada hasta volver a Inicio, v4 abre offline. Instalación nativa simulada + ayuda OK.');
+ console.log('v4→v5: actualización voluntaria, ronda preservada hasta volver a Inicio, v5 abre offline. Instalación nativa simulada + ayuda OK.');
 } finally {await browser.close();}
