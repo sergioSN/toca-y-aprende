@@ -34,3 +34,9 @@ test('progreso inválido no salta ni habilita el diez',()=>{
  for(const bad of [null,NaN,'2',-2,10,1.5])assert.equal(createLesson('numbers',bad).index,0);
  assert.equal(createLesson('numbers',8).target,9);
 });
+test('reinicio de familias borra solo las tres rutas de progreso',async()=>{
+ const {resetProgress,progressKey}=await import('../lesson.mjs');
+ const data=new Map([['otra-app','intacto'],[progressKey('numbers'),'7'],[progressKey('vowels'),'3'],[progressKey('shapes'),'2']]);
+ resetProgress({removeItem:key=>data.delete(key)});
+ assert.deepEqual([...data],[['otra-app','intacto']]);
+});

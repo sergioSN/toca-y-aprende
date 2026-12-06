@@ -1,11 +1,14 @@
-"""Generate local Castilian Spanish prompts. espeakng-loader 0.2.4 + ffmpeg."""
-import ctypes as C
+"""Render Spanish prompts locally with Piper 1.3.0 and FFmpeg.
+Usage: python scripts/voice.py /path/to/es_ES-davefx-medium.onnx [cue ...]
+"""
+import argparse
+import hashlib
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import wave
-import espeakng_loader as loader
+import onnxruntime
+from piper import PiperVoice, SynthesisConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 PHRASES = {
@@ -29,37 +32,38 @@ for key, word in (("circle","círculo"),("square","cuadrado"),("triangle","triá
 for letter in "AEIOU":
     PHRASES[f"intro-{letter}"] = f"Esta es la {letter.lower()}."
 
-lib = C.CDLL(loader.get_library_path())
-rate = lib.espeak_Initialize(2, 0, str(Path(loader.get_data_path()).parent).encode(), 0)
-assert rate > 0
-assert lib.espeak_SetVoiceByName(b"es+f3") == 0
-assert lib.espeak_SetParameter(1, 142, 0) == 0  # words per minute
-callback_type = C.CFUNCTYPE(C.c_int, C.POINTER(C.c_short), C.c_int, C.c_void_p)
-data = bytearray()
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("model", type=Path)
+    parser.add_argument("cues", nargs="*")
+    args = parser.parse_args()
+    checks = (
+        (args.model, "6658b03b1a6c316ee4c265a9896abc1393353c2d9e1bca7d66c2c442e222a917"),
+        (Path(str(args.model) + ".json"),
+         "0e0dda87c732f6f38771ff274a6380d9252f327dca77aa2963d5fbdf9ec54842"),
+    )
+    for path, digest in checks:
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                parser.error(f"No coincide con la versión fijada del modelo: {path}")
+    if any(key not in PHRASES for key in args.cues):
+        parser.error("Hay nombres de consignas no reconocidos.")
+    onnxruntime.disable_telemetry_events()
+    voice = PiperVoice.load(args.model)
+    config = SynthesisConfig(length_scale=1.09, noise_scale=0.5,
+                             noise_w_scale=0.65, volume=0.89)
+    with tempfile.TemporaryDirectory() as work:
+        clip = Path(work) / "clip.wav"
+        for key in args.cues or PHRASES:
+            with wave.open(str(clip), "wb") as stream:
+                voice.synthesize_wav(PHRASES[key], stream, syn_config=config)
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-i", str(clip),
+                 "-af", "adelay=65:all=1,apad=pad_dur=0.15",
+                 "-ac", "1", "-ar", "24000", "-b:a", "48k", "-map_metadata", "-1",
+                 str(ROOT / "audio" / (key + ".mp3"))],
+                check=True,
+            )
 
-@callback_type
-def receive(source, size, _events):
-    if source and size:
-        data.extend(C.string_at(source, size * 2))
-    return 0
-
-lib.espeak_SetSynthCallback.argtypes = [callback_type]
-lib.espeak_SetSynthCallback(receive)
-lib.espeak_Synth.argtypes = [C.c_void_p, C.c_size_t, C.c_uint, C.c_int,
-                            C.c_uint, C.c_uint, C.c_void_p, C.c_void_p]
-for name, text in PHRASES.items():
-    if len(sys.argv)>1 and name not in sys.argv[1:]:
-        continue
-    data.clear()
-    text = text.encode("utf-8")
-    assert lib.espeak_Synth(C.c_char_p(text), len(text) + 1, 0, 1, 0, 1, None, None) == 0
-    assert len(data) > rate
-    with tempfile.TemporaryDirectory() as d:
-        path = str(Path(d) / "clip.wav")
-        with wave.open(path, "wb") as stream:
-            stream.setparams((1, 2, rate, 0, "NONE", "not compressed"))
-            stream.writeframes(data)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-b:a", "32k",
-                        "-map_metadata", "-1", str(ROOT / "audio" / (name + ".mp3"))],
-                       check=True)
-lib.espeak_Terminate()
+if __name__ == "__main__":
+    main()

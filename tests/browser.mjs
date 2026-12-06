@@ -10,11 +10,12 @@ try {
     page.on('pageerror', e=>errors.push(e.message));
     page.on('request',req=>{if(new URL(req.url()).origin!==new URL(url).origin)external.push(req.url());});
     await page.addInitScript(()=>{
-      window.clips=[];
+      window.clips=[];window.endedClips=[];
       const Native=window.Audio;
       window.Audio=function(...args){
         const audio=new Native(...args);
         audio.addEventListener('playing',()=>window.clips.push(audio.currentSrc));
+        audio.addEventListener('ended',()=>window.endedClips.push(audio.currentSrc));
         return audio;
       };
     });
@@ -47,6 +48,10 @@ try {
       await page.locator('#legacy-doors').getByRole('button',{name:mode,exact:true}).tap();
       await page.waitForFunction(n=>window.clips.length>n,before);
       const played=await page.evaluate(()=>window.clips.at(-1));
+      const ended=await page.evaluate(()=>window.endedClips.length);
+      await page.getByRole('button',{name:'Repetir consigna'}).tap();
+      assert.equal(await page.evaluate(()=>window.clips.length),before+1);
+      await page.waitForFunction(n=>window.endedClips.length>n,ended);
       await page.getByRole('button',{name:'Repetir consigna'}).tap();
       await page.waitForFunction(n=>window.clips.length>n,before+1);
       assert.equal(await page.evaluate(()=>window.clips.at(-1)),played);

@@ -1,20 +1,18 @@
 // @linked docs/specs/2026-12-06-first-steps-design.md · F1–F4.
-import {DECK,createLesson,advance,choose,choices} from './lesson.mjs';
+import {DECK,createLesson,advance,choose,choices,progressKey,resetProgress} from './lesson.mjs';
 import {bindTrace,numeralGlyph} from './trace.mjs';
 import {shape,vowelGlyph,homeIcon,speaker,tito,example} from './art.mjs';
 const $=id=>document.getElementById(id);
 const shapeNames={circle:'círculo',square:'cuadrado',triangle:'triángulo'};
-const numberNames=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];
 const icon=(markup)=>'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="#302643" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+markup+'</svg>';
 const star=icon('<path d="M32 7 39 24l19 2-14 13 4 18-16-9-16 9 4-18L6 26l19-2Z" fill="#ffdb75"/>');
 const shown=(el,on)=>{el.hidden=!on;};
-const roundKey=mode=>'toca-y-aprende:first-steps:'+mode;
 const saved=mode=>{
-  try{const item=localStorage.getItem(roundKey(mode));return item===null?0:Number(item);}
+  try{const item=localStorage.getItem(progressKey(mode));return item===null?0:Number(item);}
   catch{return 0;}
 };
 const save=(mode,progress)=>{
-  try{localStorage.setItem(roundKey(mode),String(progress));}catch{/* privado o sin espacio */}
+  try{localStorage.setItem(progressKey(mode),String(progress));}catch{/* privado o sin espacio */}
 };
 export function bindLesson({show,say,cancel}){
  let state=null,launcher=null;
@@ -37,16 +35,12 @@ export function bindLesson({show,say,cancel}){
  const withExample=v=>state.mode==='vowels'?artwork(v)+'<span class="lesson-picture">'+example[v]+'</span>':artwork(v);
  function cue(){
    const {phase,target,mode}=state;
-   const look=phase==='look';
-   const symbol=mode==='shapes'?shapeNames[target]:mode==='numbers'?numberNames[target]:target.toLowerCase();
-   if(phase==='trace') return ['trace-guide','Repasa con el dedo. Pulsa el ojo para ver cómo se hace.'];
-   if(phase==='complete') return ['good','¡Muy bien!'];
-   if(look) return ['intro-'+target,(mode==='vowels'?'Esta es la ': 'Este es el ')+symbol+'.'];
-   const key=mode==='numbers'?'find-'+target:mode==='vowels'?'vowel-'+target:target;
-   const phrase=mode==='vowels'?'Toca la '+symbol+'. '+symbol+' de '+({A:'avión',E:'elefante',I:'isla',O:'oso',U:'uvas'}[target])+'.':'Toca el '+symbol+'.';
-   return [key,phrase];
+   if(phase==='trace')return 'trace-guide';
+   if(phase==='complete')return 'good';
+   if(phase==='look')return 'intro-'+target;
+   return mode==='numbers'?'find-'+target:mode==='vowels'?'vowel-'+target:target;
  }
- function speak(){if(state) say(...cue());}
+ function speak(){if(state)say(cue());}
  function prepareButton(text){
    // The next action is always the purple button in the same position.
    go.textContent=text;
@@ -85,7 +79,7 @@ export function bindLesson({show,say,cancel}){
            b.classList.add('try');
            feedback.textContent='Mira el ejemplo. Prueba otra vez.';
            model.classList.remove('is-placeholder');
-           say('retry','Prueba otra vez.');
+           say('retry');
          }else if(result==='correct'){
            if(state.phase==='recall'){
              advance(state);
@@ -95,7 +89,7 @@ export function bindLesson({show,say,cancel}){
            for(const c of actions.children)c.disabled=true;
            b.classList.remove('try');b.classList.add('is-right');
            feedback.textContent='¡Muy bien!';
-           shown(go,true);go.focus();say('good','¡Muy bien!');
+           shown(go,true);go.focus();say('good');
          }
        });
        actions.append(b);
@@ -157,4 +151,27 @@ export function bindLesson({show,say,cancel}){
    }
  });
  return {start,leave};
+}
+
+// Adult-only, deliberate reset; never clear another feature's storage.
+export function bindProgressReset({button,panel,yes,no,status}){
+ function set(open){
+   panel.hidden=!open;
+   button.setAttribute('aria-expanded',String(open));
+   (open?no:button).focus();
+ }
+ button.addEventListener('click',()=>{
+   status.textContent='';
+   set(panel.hidden);
+ });
+ no.addEventListener('click',()=>set(false));
+ yes.addEventListener('click',()=>{
+   try{
+     resetProgress(window.localStorage);
+     status.textContent='Progreso reiniciado: 1, círculo y A.';
+   }catch{
+     status.textContent='No he podido reiniciar el progreso de este navegador.';
+   }
+   set(false);
+ });
 }

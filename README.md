@@ -42,19 +42,19 @@ Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
-Con el historial de v3 disponible, arranca `python3 tests/upgrade_server.py`
+Con el historial de v4 disponible, arranca `python3 tests/upgrade_server.py`
 y ejecuta `node tests/browser-platform.mjs` para comprobar el aviso y el cambio
-de v3 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
+de v4 a la versión candidata en la misma URL. Para el modo guiado ejecuta también `node tests/browser-lessons.mjs URL`. No ejecutar el servidor de prueba
 en producción.
 Pages publica desde `main`, raíz, sin compilación. No hay variables privadas.
 
-Las ilustraciones SVG son propias del proyecto. Las consignas son frases
-originales, renderizadas localmente con voz sintética española de
-[eSpeak NG](https://github.com/espeak-ng/espeak-ng) (solo se distribuye
-el audio, no el motor); [script reproducible](scripts/voice.py)
-(`espeakng-loader==0.2.4`, `ffmpeg`). La v2 prefiere una voz en español marcada como local por el móvil (al estilo
-de LeoCartas, sin reutilizar su código ni sus recursos). Si no hay voz local o
-falla, reproduce los clips incluidos. No se usan servicios de voz en la nube.
+Las ilustraciones SVG son propias. En v5 las 48 consignas se generan localmente
+con [Piper](https://github.com/OHF-Voice/piper1-gpl), modelo español de España
+[davefx medium](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/es/es_ES/davefx/medium/MODEL_CARD)
+(dataset CC0 según su ficha). Se publican solo los MP3, no el modelo ni el
+motor. [Script](scripts/voice.py): Python con `piper-tts==1.3.0`, FFmpeg y el
+modelo `es_ES-davefx-medium.onnx` y su JSON de la misma versión verificados
+por SHA-256. En la app no se llama a un sintetizador del sistema ni a un servicio remoto.
 
 La v3 muestra todo el texto de la app en mayúsculas con tildes.
 Las vocales llevan [un trazo de rotulador](docs/specs/2026-12-06-toca-v3-type-design.md);
@@ -63,3 +63,8 @@ no hay que dibujar ni seguir un trazo para jugar.
 La v4 cambia la entrada a [lecciones guiadas desde cero](docs/specs/2026-12-06-first-steps-design.md).
 Consulta el [plan](docs/plans/2026-12-06-first-steps-plan.md) y
 [la evidencia](.work/sdd/2026-12-06-toca-v4-first/task-1-report.md).
+
+La [v5](docs/specs/2026-12-06-toca-v5-voice-design.md) cambia la locución y
+muestra cifras y letras directamente en Inicio. En **Para familias → Volver
+a empezar**, confirma para reiniciar las tres lecciones solo en ese navegador.
+No hace falta desinstalar ni borrar los datos del sitio.
