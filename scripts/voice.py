@@ -16,6 +16,8 @@ PHRASES = {
     "triangle": "Toca el triángulo.", "vowel-A": "Toca la a. A de avión.",
     "vowel-E": "Toca la e. E de elefante.", "vowel-I": "Toca la i. I de isla.",
     "vowel-O": "Toca la o. O de oso.", "vowel-U": "Toca la u. U de uvas.",
+    "finish-track": "¡Has terminado este juego! Puedes volver a inicio.",
+    "greet": "¡Hola! Soy Tito. Elige una puerta y aprendemos juntos.",
     "trace-guide": "Tu turno. Dibuja con el dedo.",
     "retry": "Prueba otra vez.", "good": "¡Muy bien!", "done": "¡Lo hiciste!",
 }

@@ -13,3 +13,5 @@
 - [V8: compartir desde Inicio](specs/2026-12-06-toca-v8-share-design.md)
 
 - [V9: icono de Tito](specs/2026-12-06-toca-v9-icon-design.md)
+
+- [V10: idiomas, Tito y final de juego](specs/2026-12-06-toca-languages-design.md) · [Plan](plans/2026-12-06-toca-languages-plan.md)

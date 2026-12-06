@@ -1,4 +1,4 @@
-// Expects a local server with v6 under /toca-y-aprende and valid /switch-candidate.
+// Expects a local server with v9 under /toca-y-aprende and valid /switch-candidate.
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const url=process.argv[2]||'http://127.0.0.1:8750/toca-y-aprende/';
@@ -26,12 +26,12 @@ try {
  const upgrade=page.getByRole('button',{name:'Actualizar app'});
  await upgrade.waitFor();
  await upgrade.tap();
- await page.waitForFunction(()=>document.querySelector('.adult small')?.textContent==='Versión 7');
+ await page.waitForFunction(()=>document.querySelector('.adult small')?.textContent==='Versión 10');
  await page.evaluate(()=>document.fonts.ready);
  await page.getByRole('button',{name:'Instalar app'}).waitFor();
  await page.waitForFunction(async()=>{
    const keys=(await caches.keys()).filter(k=>k.startsWith('toca-y-aprende:'));
-   return keys.length===1 && keys[0].endsWith(':v7');
+   return keys.length===1 && keys[0].endsWith(':v10');
  });
  const install=page.getByRole('button',{name:'Instalar app'});
  await install.tap();
@@ -53,5 +53,5 @@ try {
  await page.reload();
  await page.getByRole('button',{name:'Vocales'}).tap();
  await page.getByRole('heading',{name:/Esta es la I/i}).waitFor();
- console.log('v6→v7: actualización voluntaria, ronda preservada hasta volver a Inicio, v7 abre offline. Instalación nativa simulada + ayuda OK.');
+ console.log('v9→v10: actualización voluntaria, ronda preservada hasta volver a Inicio, v10 abre offline. Instalación nativa simulada + ayuda OK.');
 } finally {await browser.close();}

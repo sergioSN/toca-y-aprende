@@ -18,83 +18,93 @@
   <main class="wrap">
     <section id="home" aria-labelledby="title">
       <header class="cover">
-        <div id="greeting-art" class="greeting-art" aria-hidden="true"></div>
+        <button id="greeting-art" type="button" class="greeting-art" data-label="greeting" aria-label="Habla con Tito"></button>
         <h1 id="title" tabindex="-1">Toca y aprende<span>.</span></h1>
-        <p>Empieza de cero con Tito.</p>
+        <p data-text="tagline">Empieza de cero con Tito.</p>
+        <p id="greeting-note" data-text="hello" role="status" hidden></p>
       </header>
       <div id="doors" class="doors"></div>
-      <div class="adult-tools">
-        <button id="install" type="button" class="soft">Instalar app</button>
-        <button id="update" type="button" class="soft update" hidden>Actualizar app</button>
+      <div class="language-choice">
+        <label for="language" data-text="language">Idioma</label>
+        <select id="language">
+          <option value="es" lang="es">Castellano</option>
+          <option value="va" lang="ca-valencia">Valencià</option>
+          <option value="en" lang="en-GB">English</option>
+        </select>
       </div>
-      <section id="install-guide" class="install-guide" tabindex="-1" hidden aria-label="Cómo instalar la app">
-        <strong>¿No aparece el instalador?</strong>
-        <p><b>Android:</b> abre esta página en Chrome, no en la vista previa de otra app. Toca ⋮ → <b>Instalar</b> o <b>Añadir a pantalla de inicio</b>.</p>
-        <p><b>iPhone o iPad:</b> abre la página en Safari → Compartir → <b>Añadir a pantalla de inicio</b>.</p>
+      <div class="adult-tools">
+        <button id="install" type="button" class="soft" data-text="install">Instalar app</button>
+        <button id="update" type="button" class="soft update" hidden data-text="update">Actualizar app</button>
+      </div>
+      <section id="install-guide" class="install-guide" tabindex="-1" hidden aria-label="Cómo instalar la app" data-label="installGuide">
+        <strong data-text="installAsk">¿No aparece el instalador?</strong>
+        <p data-text="android"><b>Android:</b> abre esta página en Chrome, no en la vista previa de otra app. Toca ⋮ → <b>Instalar</b> o <b>Añadir a pantalla de inicio</b>.</p>
+        <p data-text="appleHelp"><b>iPhone o iPad:</b> abre la página en Safari → Compartir → <b>Añadir a pantalla de inicio</b>.</p>
       </section>
       <div class="home-reset">
-        <button id="share" type="button" class="soft share-trigger"><svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21V4m-6 6 6-6 6 6M8 16H5v12h22V16h-3"/></svg><span>Compartir app</span></button>
-        <button id="reset-open" class="soft reset-trigger" type="button" aria-expanded="false" aria-controls="reset-panel"><svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8v8h8M5 16a11 11 0 1 1 3.2 7.8"/></svg><span>Volver a empezar</span></button>
+        <button id="share" type="button" class="soft share-trigger"><svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21V4m-6 6 6-6 6 6M8 16H5v12h22V16h-3"/></svg><span data-text="share">Compartir app</span></button>
+        <button id="reset-open" class="soft reset-trigger" type="button" aria-expanded="false" aria-controls="reset-panel"><svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8v8h8M5 16a11 11 0 1 1 3.2 7.8"/></svg><span data-text="reset">Volver a empezar</span></button>
         <div id="reset-panel" class="reset-panel" hidden>
-          <p>Se reiniciarán los tres juegos en este navegador: 1, círculo y A.</p>
-          <button type="button" id="reset-no" class="soft">Cancelar</button>
-          <button type="button" id="reset-yes" class="soft">Sí, reiniciar progreso</button>
+          <p data-text="resetAsk">Se reiniciarán los tres juegos en este navegador: 1, círculo y A.</p>
+          <button type="button" id="reset-no" class="soft" data-text="cancel">Cancelar</button>
+          <button type="button" id="reset-yes" class="soft" data-text="resetConfirm">Sí, reiniciar progreso</button>
         </div>
         <p id="reset-status" role="status"></p>
         <p id="share-status" role="status"></p>
-        <input id="share-link" type="url" aria-label="Enlace de la app" readonly hidden>
+        <input id="share-link" type="url" aria-label="Enlace de la app" data-label="link" readonly hidden>
       </div>
-      <details class="adult"><summary>Para familias</summary>
-        <p>Elegid un juego y tocad el altavoz para repetir. Cuando la app indique «Lista sin conexión», podéis jugar sin internet. Para instalarla, usad «Añadir a pantalla de inicio» o «Instalar» en el menú del navegador.</p>
-        <p>Solo se guarda en este navegador en qué símbolo quedarse. Sin cuentas, anuncios, seguimiento, micrófono ni cámara. Es un juego corto para compartir, no una evaluación.</p>
-        <p id="offline-state" role="status"></p><small>Versión 9</small>
+      <details class="adult"><summary data-text="family">Para familias</summary>
+        <p data-text="familyGuide">Elegid un juego y tocad el altavoz para repetir. Cuando la app indique «Lista sin conexión», podéis jugar sin internet. Para instalarla, usad «Añadir a pantalla de inicio» o «Instalar» en el menú del navegador.</p>
+        <p data-text="privacy">Solo se guarda en este navegador en qué símbolo quedarse. Sin cuentas, anuncios, seguimiento, micrófono ni cámara. Es un juego corto para compartir, no una evaluación.</p>
+        <p id="offline-state" role="status"></p><small data-text="version">Versión 10</small>
         <details id="more-games">
-          <summary>Más juegos</summary>
-          <p>Práctica libre y contar manzanas. No hace falta para empezar las lecciones.</p>
+          <summary data-text="more">Más juegos</summary>
+          <p data-text="moreHint">Práctica libre y contar manzanas. No hace falta para empezar las lecciones.</p>
           <div class="doors" id="legacy-doors"></div>
         </details>
       </details>
     </section>
     <section id="play" aria-labelledby="prompt" hidden>
-      <nav class="tools" aria-label="Controles del juego">
-        <button type="button" id="back" class="tool" aria-label="Volver a Inicio"></button>
+      <nav class="tools" aria-label="Controles del juego" data-label="gameNav">
+        <button type="button" id="back" class="tool" aria-label="Volver a Inicio" data-label="home"></button>
         <div class="steps" id="steps" aria-label="Reto 1 de 5"></div>
-        <button type="button" id="repeat" class="tool" aria-label="Repetir consigna"></button>
+        <button type="button" id="repeat" class="tool" aria-label="Repetir consigna" data-label="repeat"></button>
       </nav>
       <div class="model" id="model" aria-hidden="true"></div>
       <h2 tabindex="-1" id="prompt"></h2>
-      <div id="choices" class="choices" aria-label="Opciones"></div>
+      <div id="choices" class="choices" aria-label="Opciones" data-label="options"></div>
       <p class="feedback" id="feedback" role="status"></p>
-      <div class="actions"><button type="button" id="next" class="next" aria-label="Siguiente reto" hidden>➜</button></div>
+      <div class="actions"><button type="button" id="next" class="next" aria-label="Siguiente reto" data-label="nextChallenge" hidden>➜</button></div>
     </section>
     <section id="lesson" aria-labelledby="lesson-heading" hidden>
-      <nav class="tools" aria-label="Controles de la lección">
-        <button type="button" id="lesson-home" class="tool" aria-label="Volver a Inicio"></button>
+      <nav class="tools" aria-label="Controles de la lección" data-label="lessonNav">
+        <button type="button" id="lesson-home" class="tool" aria-label="Volver a Inicio" data-label="home"></button>
         <span id="lesson-step" aria-live="polite" class="lesson-step"></span>
-        <button type="button" id="lesson-repeat" class="tool" aria-label="Repetir consigna"></button>
+        <button type="button" id="lesson-repeat" class="tool" aria-label="Repetir consigna" data-label="repeat"></button>
       </nav>
       <h2 tabindex="-1" id="lesson-heading"></h2>
       <div id="lesson-model" class="lesson-model" aria-hidden="true"></div>
-      <div id="lesson-picks" class="choices" aria-label="Opciones"></div>
+      <div id="lesson-picks" class="choices" aria-label="Opciones" data-label="options"></div>
       <div id="lesson-trace" hidden>
         <div class="trace-board">
           <svg id="lesson-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"></svg>
         </div>
         <div class="trace-actions">
-          <button type="button" class="tool" id="lesson-example" aria-label="Ver cómo se hace"></button>
-          <button type="button" class="tool" id="lesson-clear" aria-label="Borrar trazo"></button>
+          <button type="button" class="tool" id="lesson-example" aria-label="Ver cómo se hace" data-label="view"></button>
+          <button type="button" class="tool" id="lesson-clear" aria-label="Borrar trazo" data-label="clear"></button>
         </div>
       </div>
       <p class="feedback" id="lesson-feedback" role="status"></p>
       <div class="actions"><button type="button" id="lesson-next" class="next lesson-next" hidden></button></div>
+      <button type="button" id="lesson-replay-track" class="soft" data-text="replayTrack" hidden>Repetir este juego</button>
     </section>
     <section id="finish" class="finish" aria-labelledby="done-title" hidden>
       <div id="finish-art" class="finish-art" aria-hidden="true"></div>
-      <h2 id="done-title" tabindex="-1">¡Lo hiciste!</h2>
-      <p>¿Jugamos otra vez?</p>
+      <h2 id="done-title" tabindex="-1" data-text="done">¡Lo hiciste!</h2>
+      <p data-text="againAsk">¿Jugamos otra vez?</p>
       <div class="end-actions">
-        <button type="button" id="finish-home" class="tool" aria-label="Volver a Inicio"></button>
-        <button type="button" id="again" class="next" aria-label="Jugar otra ronda">↻</button>
+        <button type="button" id="finish-home" class="tool" aria-label="Volver a Inicio" data-label="home"></button>
+        <button type="button" id="again" class="next" aria-label="Jugar otra ronda" data-label="again">↻</button>
       </div>
     </section>
     <p id="audio-status" class="audio-status" role="status" hidden></p>

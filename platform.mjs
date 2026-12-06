@@ -1,3 +1,4 @@
+import {clipURL,t} from './i18n.mjs';
 // @linked docs/specs/2026-12-06-toca-v2-design.md · V2-1, V2-2
 // @linked docs/specs/2026-12-06-toca-v5-voice-design.md · VO-1, VO-2.
 export function createClipVoice({makeAudio=()=>new Audio(),onState=()=>{},setTimer=setTimeout,clearTimer=clearTimeout}={}){
@@ -39,7 +40,7 @@ export function createClipVoice({makeAudio=()=>new Audio(),onState=()=>{},setTim
     clip.onerror=()=>finish('retry');
     try{
       clip.preload='auto';
-      clip.src='./audio/'+key+'.mp3';
+      clip.src=clipURL(key);
       onState('loading');
       waiting();
       // Keep play() synchronous with the triggering tap.
@@ -105,9 +106,9 @@ export function bindShare(win,button,status,field){
     }
     try{
       await win.navigator.clipboard.writeText(url);
-      status.textContent='Enlace copiado.';
+      status.textContent=t('copied');
     }catch{
-      status.textContent='Selecciona y copia este enlace.';
+      status.textContent=t('copy');
       field.hidden=false;
       field.focus();
       field.select();

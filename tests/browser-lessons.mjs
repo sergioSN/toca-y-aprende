@@ -73,7 +73,15 @@ try {
      await door(mode).tap();
     }else if(i<deck.length-1) await next.tap();
    }
-   assert.match(await next.textContent(),/Volver a empezar/);
+   assert.match(await next.textContent(),/^Inicio/);
+   assert.match(await prompt.textContent(),/terminad/);
+   assert.equal(await button('Repetir este juego').isVisible(),true);
+   await next.tap();
+   await door(mode).tap();
+   assert.match(await prompt.textContent(),/terminad/);
+   await button('Repetir este juego').tap();
+   assert.equal(await step.textContent(),'Mira');
+   assert.ok((await prompt.textContent()).endsWith(deck[0]));
    await button('Volver a Inicio').tap();
   }
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
