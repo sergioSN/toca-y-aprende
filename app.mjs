@@ -1,7 +1,7 @@
 // @linked docs/specs/2026-12-06-toca-v2-design.md · V2-1–V2-4
 import {round,answer,next} from './game.mjs';
 import {scenes,directSigns,tito,titoGarden,shape,example,apple,homeIcon,speaker,vowelGlyph} from './art.mjs';
-import {bindInstall,createClipVoice} from './platform.mjs';
+import {bindInstall,bindShare,createClipVoice} from './platform.mjs';
 import {bindLesson,bindProgressReset} from './lesson-ui.mjs';
 
 const $ = id => document.getElementById(id);
@@ -106,12 +106,7 @@ $('next').addEventListener('click',()=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lesson').hidden) lesson.leave();else if(state) home();}});
 window.addEventListener('pagehide',speech.cancel);
-if(navigator.share){
-  $('share').hidden=false;
-  $('share').addEventListener('click',()=>{
-    navigator.share({title:'Toca y aprende',url:new URL('./',location.href).href}).catch(()=>{});
-  });
-}
+bindShare(window,$('share'),$('share-status'),$('share-link'));
 if('serviceWorker' in navigator){
   let refreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing) location.reload();});

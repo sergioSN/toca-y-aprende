@@ -30,6 +30,10 @@ Safari. La app no muestra avisos de instalación automáticamente.
 Cuando haya una nueva versión, verás **Actualizar app** en Inicio, nunca
 durante una ronda; pulsa para activar y recargar.
 
+En Inicio, **Compartir app** abre el menú del dispositivo. Si no está
+disponible, copia el enlace o lo muestra para copiarlo manualmente. Solo
+comparte la dirección de Inicio, nunca el progreso.
+
 ## Desarrollo
 
 HTML/CSS/módulos nativos, sin dependencias de ejecución. Consulta
