@@ -21,3 +21,5 @@
 - [V12: cabecera con idiomas y compartir](specs/2026-12-06-toca-v12-toolbar-design.md)
 
 - [V13: cabecera compacta y simétrica](specs/2026-12-06-toca-v13-compact-toolbar-design.md)
+
+- [V14: demostración de trazo a un ritmo más fácil de seguir](specs/2026-12-06-toca-v14-trace-pace-design.md)
