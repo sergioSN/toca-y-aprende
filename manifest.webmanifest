@@ -1,0 +1,9 @@
+{
+  "id":"./","name":"Toca y aprende","short_name":"Toca y aprende","lang":"es",
+  "description":"Descubre formas, números y vocales jugando.",
+  "start_url":"./","scope":"./","display":"standalone","background_color":"#fff7e2","theme_color":"#fff7e2",
+  "icons":[
+    {"src":"./icons/192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
