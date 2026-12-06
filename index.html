@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7e2">
+  <meta name="description" content="Juega a descubrir formas, números y vocales. Para Infantil, sin anuncios ni cuentas.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'self'">
+  <title>Toca y aprende</title>
+  <link rel="icon" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main class="wrap">
+    <section id="home" aria-labelledby="title">
+      <header class="cover">
+        <p class="eyebrow">JUEGOS PARA PEQUES</p>
+        <h1 id="title" tabindex="-1">Toca y aprende<span>.</span></h1>
+        <p>Escucha, mira y toca.</p>
+      </header>
+      <div id="doors" class="doors"></div>
+      <details class="adult"><summary>Para familias</summary>
+        <p>Elegid un juego y tocad el altavoz para repetir. Cuando la app indique «Lista sin conexión», podéis jugar sin internet. Para instalarla, usad «Añadir a pantalla de inicio» o «Instalar» en el menú del navegador.</p>
+        <p>No hay cuentas, anuncios ni seguimiento en la app. Sin micrófono ni cámara. Es un juego corto para compartir, no una evaluación.</p>
+        <button id="share" type="button" class="soft" hidden>Compartir app</button>
+        <p id="offline-state" role="status"></p><small>Versión 1</small>
+      </details>
+      <button id="update" type="button" class="soft" hidden>Actualizar app</button>
+    </section>
+    <section id="play" aria-labelledby="prompt" hidden>
+      <nav class="tools" aria-label="Controles del juego">
+        <button type="button" id="back" class="tool" aria-label="Volver a Inicio"></button>
+        <div class="steps" id="steps" aria-label="Reto 1 de 5"></div>
+        <button type="button" id="repeat" class="tool" aria-label="Repetir consigna"></button>
+      </nav>
+      <div class="model" id="model" aria-hidden="true"></div>
+      <h2 tabindex="-1" id="prompt"></h2>
+      <div id="choices" class="choices" aria-label="Opciones"></div>
+      <p class="feedback" id="feedback" role="status"></p>
+      <div class="actions"><button type="button" id="next" class="next" aria-label="Siguiente reto" hidden>➜</button></div>
+    </section>
+    <section id="finish" class="finish" aria-labelledby="done-title" hidden>
+      <div class="big-star" aria-hidden="true">★</div>
+      <h2 id="done-title" tabindex="-1">¡Lo hiciste!</h2>
+      <p>¿Jugamos otra vez?</p>
+      <div class="end-actions">
+        <button type="button" id="finish-home" class="tool" aria-label="Volver a Inicio"></button>
+        <button type="button" id="again" class="next" aria-label="Jugar otra ronda">↻</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

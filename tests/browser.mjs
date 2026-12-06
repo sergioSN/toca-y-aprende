@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const url=process.argv[2]||'http://127.0.0.1:8765/toca-y-aprende/';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']});
+try {
+  for(const width of [320,390]) {
+    const context=await browser.newContext({viewport:{width,height:640},hasTouch:true,isMobile:true});
+    const page=await context.newPage();
+    const errors=[], external=[];
+    page.on('pageerror', e=>errors.push(e.message));
+    page.on('request',req=>{if(new URL(req.url()).origin!==new URL(url).origin)external.push(req.url());});
+    await page.addInitScript(()=>{
+      window.clips=[];
+      const Native=window.Audio;
+      window.Audio=function(...args){
+        const audio=new Native(...args);
+        audio.addEventListener('playing',()=>window.clips.push(audio.currentSrc));
+        return audio;
+      };
+    });
+    await page.goto(url);
+    await page.waitForFunction(()=>navigator.serviceWorker.controller);
+    const home=page.getByRole('heading',{name:'Toca y aprende.'});
+    await home.waitFor();
+    assert.equal(await page.locator('.door').count(),3);
+    const fit=async selector=>{
+      for(const b of await page.locator(selector).all()){
+        const box=await b.boundingBox();
+        assert.ok(box.width>=72&&box.height>=72,JSON.stringify(box));
+        assert.ok(box.x>=0&&box.x+box.width<=width,JSON.stringify(box));
+        assert.ok(box.y>=0&&box.y+box.height<=640,JSON.stringify(box));
+      }
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    };
+    await fit('.door');
+    await page.getByText('Para familias').click();
+    await page.getByText('Lista sin conexión.',{exact:true}).waitFor();
+    await page.getByText('Para familias').click();
+    const play=async (mode)=>{
+      const before=await page.evaluate(()=>window.clips.length);
+      await page.getByRole('button',{name:mode,exact:true}).tap();
+      await page.waitForFunction(n=>window.clips.length>n,before);
+      const played=await page.evaluate(()=>window.clips.at(-1));
+      await page.getByRole('button',{name:'Repetir consigna'}).tap();
+      await page.waitForFunction(n=>window.clips.length>n,before+1);
+      assert.equal(await page.evaluate(()=>window.clips.at(-1)),played);
+      await fit('.choice,.tool:visible');
+    };
+    const correctLabel=async ()=>{
+      const text=await page.locator('#prompt').textContent();
+      return text.replace(/^(Toca el |Toca la |Busca )/,'');
+    };
+    await context.setOffline(true);
+    await page.reload();
+    await home.waitFor();
+    for(const mode of ['Formas','Números','Vocales']){
+      await play(mode);
+      for(let i=0;i<5;i++){
+        const key=await correctLabel();
+        if(i===4){
+          const parts=await page.locator('.choice').all();
+          for(const b of parts){
+            if((await b.getAttribute('aria-label'))!==key){
+              await b.tap(); break;
+            }
+          }
+          assert.equal(await correctLabel(),key);
+          await page.getByText('Prueba otra vez',{exact:true}).waitFor();
+        }
+        await page.getByRole('button',{name:key,exact:true}).tap();
+        await page.getByText('¡Muy bien!',{exact:true}).waitFor();
+        await fit('.next:visible');
+        await page.getByRole('button',{name:'Siguiente reto'}).tap();
+      }
+      await page.getByRole('heading',{name:'¡Lo hiciste!'}).waitFor();
+      await page.getByRole('button',{name:'Volver a Inicio'}).tap();
+      await home.waitFor();
+      assert.equal(await page.evaluate(()=>document.activeElement?.textContent),mode);
+    }
+    await page.getByRole('button',{name:'Formas'}).press('Enter');
+    await page.keyboard.press('Escape');
+    await home.waitFor();
+    const assets=await page.evaluate(async()=>{
+      const keys=await caches.keys(), cache=await caches.open(keys.find(k=>k.startsWith('toca-y-aprende:')));
+      const manifest=await (await fetch('./manifest.webmanifest')).json();
+      const range=await fetch('./audio/circle.mp3',{headers:{Range:'bytes=0-31'}});
+      return {manifest,scope:(await navigator.serviceWorker.ready).scope,count:(await cache.keys()).length,range:range.status,size:(await range.arrayBuffer()).byteLength};
+    });
+    assert.equal(assets.count,31);
+    assert.equal(assets.manifest.start_url,'./');
+    assert.equal(assets.scope,url);
+    assert.deepEqual([assets.range,assets.size],[206,32]);
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(external,[]);
+    console.log(width+' px · 3 rondas offline, voz y repetición, dimensiones, foco, manifiesto y caché OK.');
+    await context.close();
+  }
+} finally {await browser.close();}
