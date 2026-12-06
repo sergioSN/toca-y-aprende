@@ -74,3 +74,29 @@ button:disabled{cursor:default}
 main,main button{text-transform:uppercase}
 .choice .vowel-mark{width:min(72%,80px);height:auto;color:#33234a}
 .model .vowel-mark{flex:none;width:min(64px,18vw);height:auto;color:#391e5b}
+/* @linked docs/specs/2026-12-06-first-steps-design.md */
+.lesson-step{font-size:.84rem;font-weight:850;text-align:center;letter-spacing:.06em}
+#lesson-heading{text-align:center;margin:14px 0;font-size:clamp(1.3rem,6vw,2.1rem);line-height:1.12}
+.lesson-model{width:min(190px,70vw);height:clamp(100px,28vw,150px);margin:0 auto 13px;
+  padding:6px;border:2px dashed #7b5996;border-radius:26px;background:#f3e5f9;
+  display:grid;place-items:center}
+.lesson-model svg{width:auto;height:100%;max-width:100%;color:#482871}
+#lesson-picks svg.lesson-glyph{max-width:100px}
+.lesson-next{width:auto;min-width:145px;font-size:1.04rem;padding:0 12px}
+#lesson-feedback:empty{margin:0;min-height:12px}
+#more-games .doors{margin-top:8px}
+#more-games .door{min-height:126px}
+#more-games .door svg{width:min(54px,90%);min-width:0}
+.trace-board{margin:0 auto;width:min(100%,257px);border:2px solid var(--line);border-radius:22px;background:#fffdf6;overflow:hidden}
+#lesson-svg{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;cursor:crosshair;user-select:none}
+.trace-guide{fill:none;stroke:#aa8cbb;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.8 2.8}
+.trace-start{fill:#fff6e2;stroke:#603b7f;stroke-width:1.5}
+.trace-example,.trace-ink{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trace-example{stroke:#9270bd;stroke-width:4}
+.trace-ink{stroke:#482871;stroke-width:3.4}
+.trace-actions{display:flex;justify-content:center;gap:12px;margin:10px auto 0}
+.lesson-model.has-picture{display:flex;justify-content:center;align-items:center;gap:6px}
+.lesson-model.has-picture>.vowel-mark{width:48%;max-width:76px;height:auto}
+.lesson-picture{width:40%;max-width:64px;display:grid}
+.lesson-picture svg{width:100%;height:auto}
+.lesson-model.is-placeholder{visibility:hidden}

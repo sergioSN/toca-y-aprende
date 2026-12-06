@@ -22,7 +22,7 @@ try {
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     const home=page.getByRole('heading',{name:'Toca y aprende.'});
     await home.waitFor();
-    assert.equal(await page.locator('.door').count(),3);
+    assert.equal(await page.locator('#doors .door').count(),3);
     const fit=async selector=>{
       for(const b of await page.locator(selector).all()){
         const box=await b.boundingBox();
@@ -32,7 +32,7 @@ try {
       }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
     };
-    await fit('.door');
+    await fit('#doors .door');
     for (const selector of ['#title','.door span','#install','summary']) {
       assert.equal(await page.locator(selector).first().evaluate(el=>getComputedStyle(el).textTransform),'uppercase','etiquetas visibles en mayúsculas: '+selector);
     }
@@ -44,7 +44,7 @@ try {
     await page.getByText('Para familias').click();
     const play=async (mode)=>{
       const before=await page.evaluate(()=>window.clips.length);
-      await page.getByRole('button',{name:mode,exact:true}).tap();
+      await page.locator('#legacy-doors').getByRole('button',{name:mode,exact:true}).tap();
       await page.waitForFunction(n=>window.clips.length>n,before);
       const played=await page.evaluate(()=>window.clips.at(-1));
       await page.getByRole('button',{name:'Repetir consigna'}).tap();
@@ -59,7 +59,9 @@ try {
     await context.setOffline(true);
     await page.reload();
     await home.waitFor();
-    for(const mode of ['Formas','Números','Vocales']){
+    await page.getByText('Para familias',{exact:true}).click();
+    await page.getByText('Más juegos',{exact:true}).click();
+    for(const mode of ['Formas','Contar manzanas','Vocales']){
       await play(mode);
       assert.equal(await page.locator('#prompt').evaluate(el=>getComputedStyle(el).textTransform),'uppercase');
       if(mode==='Vocales'){
@@ -89,7 +91,7 @@ try {
       await home.waitFor();
       assert.equal(await page.evaluate(()=>document.activeElement?.textContent),mode);
     }
-    await page.getByRole('button',{name:'Formas'}).press('Enter');
+    await page.locator('#legacy-doors').getByRole('button',{name:'Formas'}).press('Enter');
     await page.keyboard.press('Escape');
     await home.waitFor();
     const assets=await page.evaluate(async()=>{
@@ -98,7 +100,7 @@ try {
       const range=await fetch('./audio/circle.mp3',{headers:{Range:'bytes=0-31'}});
       return {manifest,scope:(await navigator.serviceWorker.ready).scope,count:(await cache.keys()).length,range:range.status,size:(await range.arrayBuffer()).byteLength};
     });
-    assert.equal(assets.count,32);
+    assert.equal(assets.count,62);
     assert.equal(assets.manifest.start_url,'./');
     assert.equal(assets.scope,url);
     assert.deepEqual([assets.range,assets.size],[206,32]);

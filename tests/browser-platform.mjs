@@ -1,4 +1,4 @@
-// Expects a local server with v2 under /toca-y-aprende and valid /switch-candidate.
+// Expects a local server with v3 under /toca-y-aprende and valid /switch-candidate.
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const url=process.argv[2]||'http://127.0.0.1:8750/toca-y-aprende/';
@@ -23,7 +23,7 @@ try {
  await page.getByRole('button',{name:'Instalar app'}).waitFor();
  await page.waitForFunction(async()=>{
    const keys=(await caches.keys()).filter(k=>k.startsWith('toca-y-aprende:'));
-   return keys.length===1 && keys[0].endsWith(':v3');
+   return keys.length===1 && keys[0].endsWith(':v4');
  });
  const install=page.getByRole('button',{name:'Instalar app'});
  await install.tap();
@@ -44,6 +44,6 @@ try {
  await ctx.setOffline(true);
  await page.reload();
  await page.getByRole('button',{name:'Vocales'}).tap();
- await page.getByRole('heading',{name:/Toca la/}).waitFor();
- console.log('v2→v3: actualización voluntaria, ronda preservada hasta volver a Inicio, v3 abre offline. Instalación nativa simulada + ayuda OK.');
+ await page.getByRole('heading',{name:/Esta es la A/i}).waitFor();
+ console.log('v3→v4: actualización voluntaria, ronda preservada hasta volver a Inicio, v4 abre offline. Instalación nativa simulada + ayuda OK.');
 } finally {await browser.close();}

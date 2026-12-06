@@ -47,7 +47,7 @@ export const scenes={
 };
 
 // @linked docs/specs/2026-12-06-toca-v3-type-design.md · original marker glyphs.
-const vowelStrokes = Object.freeze({
+export const vowelStrokes = Object.freeze({
   A:'M13 68Q22 39 40 14Q55 39 67 68M24 49Q41 47 56 50',
   E:'M62 15Q42 13 22 17L22 66Q41 69 62 66M23 41Q40 39 54 41',
   I:'M25 15Q42 13 56 15M40 16Q38 42 41 66M25 66Q42 68 56 66',
