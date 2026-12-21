@@ -42,7 +42,15 @@ el [plan](docs/plans/2026-12-06-mvp-plan.md) y la
 [evidencia de v1](.work/sdd/2026-12-06-mvp/task-1-report.md). Para v2:
 [estudio de mercado](docs/mercado-infantil.md), [diseño](docs/specs/2026-12-06-toca-v2-design.md)
 y [evidencia](.work/sdd/2026-12-06-toca-v2/task-1-report.md).
-Ejecuta `npm test`. Para la prueba end-to-end instala Playwright en un
+Las pruebas usan el ejecutor de Node y no requieren paquetes adicionales. Desde la raíz, con Node 22 y Corepack, puedes ejecutar lo siguiente.
+
+```sh
+corepack enable pnpm
+pnpm install --frozen-lockfile
+pnpm test
+```
+
+Para la prueba end-to-end instala Playwright en un
 directorio de pruebas, arranca un servidor estático con la app en una subruta
 y ejecuta `node tests/browser.mjs URL`. Se puede indicar el módulo mediante
 `PLAYWRIGHT_MODULE` y el binario mediante `CHROMIUM`.
