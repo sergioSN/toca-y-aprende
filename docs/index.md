@@ -23,3 +23,7 @@
 - [V13: cabecera compacta y simétrica](specs/2026-12-06-toca-v13-compact-toolbar-design.md)
 
 - [V14: demostración de trazo a un ritmo más fácil de seguir](specs/2026-12-06-toca-v14-trace-pace-design.md)
+
+## Pendiente de implementación
+
+- [Mejorar la voz offline con ZONOS3](specs/2026-12-25-zonos3-voice-design.md) · [Plan](plans/2026-12-25-zonos3-voice-plan.md). Candidatos y validación por idioma; no se ha cambiado ningún audio.

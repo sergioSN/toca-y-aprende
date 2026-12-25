@@ -109,3 +109,7 @@ En v12, las banderas están arriba del todo y Compartir es el icono de la esquin
 En [v13](docs/specs/2026-12-06-toca-v13-compact-toolbar-design.md), las banderas y Compartir tienen el mismo tamaño visual y son igual de fáciles de tocar. El lector de pantalla sigue anunciando cada idioma por su nombre.
 
 En [v14](docs/specs/2026-12-06-toca-v14-trace-pace-design.md), el lápiz marca dónde empieza, se mueve más despacio, levanta la punta entre trazos y deja ver el dibujo terminado antes de dar turno al niño.
+
+### Pendiente: mejora de voz offline
+
+La evaluación de ZONOS3 todavía no ha sustituido las locuciones actuales. Consulta el [diseño](docs/specs/2026-12-25-zonos3-voice-design.md) y el [plan](docs/plans/2026-12-25-zonos3-voice-plan.md) antes de regenerarlas: se conserva la PWA sin conexión y cada idioma se valida por separado.
